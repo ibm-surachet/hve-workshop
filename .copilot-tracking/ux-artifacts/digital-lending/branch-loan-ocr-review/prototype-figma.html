@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Interactive synthetic-only prototype of the Figma digital lending browser designs. Awaiting human review.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Lending workspace | Figma prototype</title>
+  <style>
+    @font-face { font-family: 'IBM Plex Sans'; src: url('./prototype-figma-assets/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Sans'; src: url('./prototype-figma-assets/IBMPlexSans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Sans'; src: url('./prototype-figma-assets/IBMPlexSans-SemiBold.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
+    :root { font-family: 'IBM Plex Sans', system-ui, sans-serif; font-synthesis: none; color: #152c47; background: #f3f6fb; line-height: 1.4; --canvas: #f3f6fb; --surface: #fff; --nav: #132a46; --nav-text: #dce6f2; --brand: #0f62fe; --ink: #152c47; --muted: #51657c; --line: #d9e2ee; --soft-blue: #edf4ff; --soft-teal: #e7f5ef; --teal: #106648; --amber: #795300; --soft-amber: #fff6df; --red: #a72c25; --soft-red: #fff0ee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 32px; line-height: 45px; font-weight: 600; }
+    h2 { font-size: 21px; line-height: 29px; font-weight: 600; }
+    h3 { font-size: 16px; font-weight: 600; }
+    button, input, select { font: inherit; }
+    button, select, input[type="checkbox"], summary { cursor: pointer; }
+    a { color: var(--brand); text-underline-offset: 3px; }
+    button { min-height: 48px; padding: 12px 24px; border: 1px solid transparent; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 22px; text-align: center; background: var(--brand); color: white; }
+    button:hover:not(:disabled) { background: #0043ce; }
+    button.secondary { background: var(--nav); }
+    button.secondary:hover:not(:disabled) { background: #244566; }
+    button.tertiary { background: white; border-color: var(--brand); color: var(--brand); }
+    button.tertiary:hover:not(:disabled) { background: var(--soft-blue); }
+    button:disabled { color: #686868; background: #c6c6c6; border-color: #c6c6c6; cursor: not-allowed; }
+    button.tertiary:disabled { color: #737373; background: white; border-color: #c6c6c6; }
+    :focus-visible { outline: 3px solid #7146c4; outline-offset: 3px; }
+    .page-heading:focus { outline: none; }
+    .skip { position: absolute; left: 12px; top: -100px; padding: 12px; background: white; z-index: 5; }
+    .skip:focus { top: 8px; }
+    .icon { --size: 24px; --scale: 1; display: inline-grid; place-items: center; flex: 0 0 var(--size); width: var(--size); height: var(--size); vertical-align: middle; }
+    .icon img { display: block; max-width: none; transform: scale(var(--scale)); transform-origin: center; }
+    .i18 { --size: 18px; --scale: .75; }
+    .i20 { --size: 20px; --scale: .833333; }
+    .i22 { --size: 22px; --scale: .916667; }
+    .i28 { --size: 28px; --scale: 1.166667; }
+    .i42 { --size: 42px; --scale: 1.75; }
+    .i44 { --size: 44px; --scale: 1.833333; }
+    .chrome { height: 64px; background: white; }
+    .tab-strip { height: 28px; background: #dbe2ec; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; font-size: 12px; }
+    .address-row { height: 36px; padding: 4px 24px; display: flex; gap: 16px; align-items: center; }
+    .chrome-button { padding: 0; min-height: 28px; width: 20px; background: none; color: var(--muted); border-radius: 3px; }
+    .chrome-button:disabled { background: none; border-color: transparent; opacity: .5; }
+    .chrome-button:hover:not(:disabled) { background: var(--soft-blue); }
+    .address { flex: 1; height: 25px; display: flex; gap: 10px; align-items: center; background: var(--canvas); border-radius: 5px; padding: 0 14px; color: var(--muted); font-size: 12px; }
+    .address .icon { --size: 16px; --scale: .666667; }
+    .demo-word { width: 80px; text-align: center; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .app-header { min-height: 72px; padding: 16px 28px; background: white; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--brand); color: white; display: grid; place-items: center; font-size: 22px; font-weight: 600; }
+    .brand-title { font-size: 20px; font-weight: 600; }
+    .small { color: var(--muted); font-size: 12px; }
+    .header-meta { display: flex; gap: 34px; align-items: center; font-size: 14px; }
+    .header-meta .badge { width: 204px; }
+    .help-button { min-height: 30px; width: 30px; padding: 0; background: none; }
+    .help-button:hover:not(:disabled) { background: var(--soft-blue); }
+    .staff { display: flex; align-items: center; gap: 12px; }
+    .avatar { border-radius: 50%; width: 38px; height: 38px; display: grid; place-items: center; background: var(--soft-blue); color: var(--brand); font-size: 14px; font-weight: 600; }
+    .app-layout { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: calc(100vh - 136px); }
+    .sidebar { padding: 28px 12px 38px; display: flex; flex-direction: column; background: var(--nav); color: var(--nav-text); min-height: 924px; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+    .sidebar .eyebrow { padding: 0 12px; }
+    .nav-links { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 16px; }
+    .nav-links button { width: 100%; justify-content: flex-start; text-align: left; padding: 12px; gap: 16px; color: var(--nav-text); background: none; border-radius: 8px; }
+    .nav-links button[aria-current] { background: var(--brand); color: white; font-weight: 600; }
+    .nav-links button:hover:not(:disabled) { background: #244566; }
+    .nav-links button[aria-current]:hover { background: #0043ce; }
+    .sidebar hr { width: calc(100% - 24px); margin: 40px 12px 24px; border: 0; border-top: 1px solid #51657c; }
+    .session { padding: 0 12px; }
+    .session h2 { font-size: 15px; font-weight: 500; margin: 26px 0 14px; }
+    .session p { font-size: 13px; }
+    .sidebar-bottom { padding: 20px 12px 0; margin-top: auto; }
+    .sidebar-bottom strong { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 500; }
+    .sidebar-bottom p { font-size: 12px; margin-top: 24px; }
+    main { min-width: 0; min-height: 924px; padding: 24px 40px 12px; display: flex; flex-direction: column; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .title-row .badge { margin-top: 3px; width: 192px; flex: 0 0 auto; }
+    .subtitle { font-size: 15px; line-height: 21px; color: var(--muted); margin-top: 3px; margin-bottom: 20px; }
+    .badge { background: var(--soft-blue); color: var(--brand); font-size: 12px; line-height: 18px; padding: 5px 12px; border-radius: 14px; display: inline-flex; justify-content: center; align-items: center; min-height: 28px; white-space: nowrap; }
+    .badge.amber { background: var(--soft-amber); color: var(--amber); }
+    .badge.teal { background: var(--soft-teal); color: var(--teal); }
+    .steps { min-height: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 24px; list-style: none; margin: 0 0 24px; background: white; border: 1px solid var(--line); border-radius: 10px; gap: 16px; }
+    .steps li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+    .step-number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--canvas); font-size: 13px; font-weight: 600; flex: 0 0 28px; }
+    .steps [aria-current] { color: var(--brand); font-weight: 600; }
+    .steps [aria-current] .step-number { background: var(--brand); color: white; }
+    .banner { min-height: 70px; padding: 12px 18px 12px 52px; position: relative; background: var(--soft-blue); border-left: 4px solid var(--brand); border-radius: 9px; margin-bottom: 24px; }
+    .banner > .icon { position: absolute; top: 22px; left: 14px; }
+    .banner h2 { font-size: 15px; line-height: 21px; margin-bottom: 4px; }
+    .banner p { font-size: 13px; color: var(--muted); line-height: 18px; }
+    .banner.amber { border-color: var(--amber); background: var(--soft-amber); }
+    .banner.amber h2 { color: var(--amber); }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: stretch; }
+    .card { border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 4px 16px rgb(18 43 74 / 5%); padding: 24px 28px 28px; min-width: 0; min-height: 482px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .card-head .badge { min-width: 164px; }
+    .side-card { padding: 24px 22px 28px; display: flex; flex-direction: column; }
+    .side-card h2 { font-size: 20px; line-height: 28px; }
+    .side-list { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 22px; font-size: 15px; }
+    .side-note { margin-top: auto; padding-top: 28px; color: var(--muted); font-size: 13px; }
+    .side-card .full-button { margin-top: 38px; width: 100%; }
+    .button-hint { margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .dropzone { min-height: 184px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); margin: 26px 0 18px; padding: 19px 24px 11px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .dropzone h3 { margin-top: 12px; font-size: 19px; font-weight: 500; }
+    .dropzone p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .dropzone button { margin-top: 12px; min-width: 220px; }
+    .document-list { display: grid; gap: 16px; }
+    .document-row { display: flex; align-items: center; gap: 16px; min-height: 80px; border: 1px solid var(--line); border-radius: 8px; padding: 14px 20px; }
+    .document-title { font-size: 15px; font-weight: 500; }
+    .document-meta { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .processing-card { display: flex; flex-direction: column; }
+    .hero-icon { display: grid; place-items: center; width: 144px; height: 112px; background: var(--soft-blue); border-radius: 18px; margin: 4px auto 22px; }
+    .hero-icon.amber { background: var(--soft-amber); }
+    .processing-copy { text-align: center; }
+    .processing-copy h2 { font-size: 26px; line-height: 37px; }
+    .processing-copy p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+    progress { display: block; width: 100%; height: 8px; accent-color: var(--brand); border: 0; background: var(--line); border-radius: 4px; overflow: hidden; }
+    progress::-webkit-progress-bar { background: var(--line); border-radius: 4px; }
+    progress::-webkit-progress-value { background: var(--brand); border-radius: 4px; }
+    progress::-moz-progress-bar { background: var(--brand); }
+    .processing-progress { margin: 34px 40px 22px; }
+    .process-row { display: flex; justify-content: space-between; align-items: center; margin: 18px 40px; font-size: 15px; }
+    .processing-card .actions { margin-top: auto; padding-top: 18px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .actions.spread { justify-content: space-between; }
+    .review-grid { display: grid; grid-template-columns: minmax(0, 402fr) minmax(0, 386fr) 300px; gap: 24px; align-items: start; }
+    .review-card { min-height: 614px; padding: 22px; }
+    .review-card h2 { font-size: 18px; line-height: 25px; }
+    .source-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .source-meta select { max-width: 100%; font: inherit; color: var(--muted); border: 0; background: transparent; padding: 2px; }
+    .document-canvas { border-radius: 8px; padding: 21px 20px 24px; background: var(--canvas); margin-top: 20px; min-height: 385px; }
+    .paper { min-height: 340px; background: white; border: 1px solid var(--line); padding: 22px 20px; border-radius: 3px; }
+    .paper-eyebrow { font-size: 10px; font-weight: 600; color: var(--muted); }
+    .identity-block { display: flex; gap: 16px; margin-top: 26px; align-items: flex-start; }
+    .portrait-placeholder { width: 70px; height: 82px; border-radius: 6px; flex: 0 0 70px; background: var(--line); }
+    .identity-block h3 { font-size: 18px; }
+    .identity-block p { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .source-highlight { margin-top: 38px; background: var(--soft-blue); border-radius: 4px; padding: 8px 12px; }
+    .source-highlight span { display: block; color: var(--muted); font-size: 11px; }
+    .source-highlight strong { display: block; font-size: 16px; font-weight: 500; color: var(--brand); margin-top: 3px; }
+    .paper-note { margin-top: 38px; font-size: 12px; color: var(--muted); }
+    .source-actions { margin-top: 24px; }
+    .source-actions button { min-width: 190px; }
+    .source-actions p { margin-top: 16px; font-size: 12px; color: var(--muted); }
+    .kicker { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+    .field-list { margin-top: 16px; }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label, .field-label { display: block; color: #525252; font-size: 12px; line-height: 16px; }
+    input[type="text"] { width: 100%; min-width: 0; height: 40px; padding: 10px 16px; margin-top: 6px; border: 0; border-bottom: 1px solid #8d8d8d; background: #f4f4f4; border-radius: 0; color: #161616; font-size: 14px; line-height: 20px; }
+    input[aria-invalid="true"] { outline: 2px solid #da1e28; outline-offset: -2px; }
+    .field-hint { font-size: 12px; line-height: 16px; color: #6f6f6f; margin-top: 4px; }
+    .check { display: flex !important; gap: 10px; align-items: center; min-height: 44px; font-size: 14px !important; line-height: 20px !important; color: #161616 !important; font-weight: 400; cursor: pointer; }
+    .check input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; accent-color: var(--brand); }
+    .check:has(input:disabled) { color: #676767 !important; cursor: not-allowed; }
+    .comparison { border-radius: 8px; background: var(--soft-blue); padding: 10px 14px; margin-top: 18px; font-size: 11px; color: var(--muted); }
+    .comparison strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 6px; }
+    .comparison .text-button { margin-top: 8px; }
+    .text-button { min-height: 28px; padding: 2px 0; background: none; color: var(--brand); font-size: 12px; text-decoration: underline; border-radius: 3px; }
+    .text-button:hover:not(:disabled) { background: none; color: #0043ce; }
+    .review-progress { min-height: 420px; }
+    .review-progress h2 { font-size: 25px; line-height: 35px; margin-top: 23px; }
+    .review-progress .small { font-size: 13px; margin-top: 8px; }
+    .review-progress progress { height: 6px; margin-top: 24px; }
+    .review-progress .blockers { font-size: 14px; margin-top: 26px; }
+    .review-progress button { width: 100%; margin-top: 34px; }
+    .review-progress hr, .confirmation-card hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: 38px 0 24px; }
+    .review-progress h3 { font-size: 15px; }
+    .review-progress .assurance { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .error-field { margin-top: 36px; position: relative; }
+    .error-field input { height: 48px; padding-right: 42px; }
+    .error-indicator { position: absolute; right: 16px; top: 40px; }
+    .error-indicator img { display: block; }
+    .error-message { margin-top: 5px; color: #da1e28; font-size: 12px; }
+    .disagreement { margin-top: 48px; padding: 16px; border-radius: 8px; background: var(--soft-red); display: flex; align-items: flex-start; gap: 14px; }
+    .disagreement strong { color: var(--red); font-size: 16px; }
+    .disagreement p { font-size: 14px; color: var(--muted); margin-top: 14px; }
+    .exception-card .actions { margin-top: 44px; }
+    .exception-card .actions button { min-width: 220px; }
+    .exception-card .acknowledgement { margin-top: 16px; }
+    .tall-card { min-height: 614px; }
+    .summary-values { margin: 40px 0 0; }
+    .summary-values div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .summary-values dt { color: var(--muted); font-size: 14px; }
+    .summary-values dd { margin: 0; font-weight: 500; font-size: 17px; overflow-wrap: anywhere; }
+    .inline-warning { margin-top: 38px; padding: 12px 16px; border-radius: 8px; background: var(--soft-amber); }
+    .inline-warning strong { font-size: 14px; color: var(--amber); }
+    .inline-warning p { margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .summary-card > .check { margin-top: 28px; }
+    .summary-card > .small { margin-top: 24px; font-size: 13px; }
+    .summary-card > button { margin-top: 24px; min-width: 246px; }
+    .confirmation-card > .icon { margin-bottom: 24px; }
+    .confirmation-card h2 { font-size: 22px; line-height: 31px; }
+    .confirmation-card > p { font-size: 16px; margin-top: 46px; }
+    .confirmation-card h3 { font-size: 15px; }
+    .confirmation-card .confirmation-hint { font-size: 14px; color: var(--muted); margin-top: 22px; }
+    .confirmation-card .full-button { margin-top: auto; }
+    .outcome-copy { max-width: 636px; margin: 0 auto; }
+    .outcome-copy h2 { font-size: 27px; line-height: 38px; }
+    .outcome-copy p { color: var(--muted); font-size: 16px; margin-top: 10px; }
+    .timeline { display: flex; list-style: none; padding: 0; margin: 48px 28px 0; justify-content: space-between; position: relative; gap: 20px; }
+    .timeline::before { content: ''; position: absolute; top: 5px; left: 5px; right: 5px; height: 2px; background: var(--line); }
+    .timeline li { position: relative; font-size: 13px; padding-top: 28px; color: var(--muted); }
+    .timeline li::before { content: ''; position: absolute; top: 0; left: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); }
+    .timeline li:last-child { color: var(--amber); }
+    .timeline li:last-child::before { background: var(--amber); }
+    .outcome-card > .actions { margin-top: 36px; }
+    .manual-card .field-label { margin-top: 38px; }
+    .pause-reason { margin-top: 10px; padding: 24px 18px; background: var(--canvas); border-radius: 8px; font-size: 16px; }
+    .manual-explanation { font-size: 17px; line-height: 24px; margin-top: 30px; }
+    .manual-card .inline-warning { margin-top: 30px; font-size: 14px; color: var(--amber); padding: 20px 16px; }
+    .manual-card .actions { margin-top: 28px; }
+    .guidance-title { display: flex; align-items: center; gap: 16px; }
+    .question-bubble { max-width: 586px; margin: 36px 0 0 auto; background: var(--soft-blue); border-radius: 10px; padding: 21px 22px; font-size: 16px; }
+    .answer-bubble { max-width: 654px; margin: 26px 0 0; background: var(--canvas); border-radius: 10px; padding: 20px; }
+    .answer-bubble h3 { font-size: 19px; line-height: 27px; }
+    .answer-bubble p { color: var(--muted); font-size: 14px; line-height: 20px; margin-top: 16px; }
+    .guidance-card .actions { margin-top: 40px; }
+    .footer { margin-top: auto; padding-top: 27px; color: var(--muted); font-size: 11px; line-height: 17px; }
+    .footer p + p { margin-top: 0; }
+    .footer a { color: inherit; }
+    .demo-controls { margin: 0; padding: 18px 24px; background: white; border-top: 1px solid var(--line); }
+    .demo-controls summary { font-size: 13px; font-weight: 500; min-height: 28px; }
+    .demo-controls p { margin: 12px 0; font-size: 13px; color: var(--muted); max-width: 1000px; }
+    .demo-control-grid { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; }
+    .demo-control-grid label { display: grid; gap: 6px; font-size: 12px; }
+    select { min-height: 44px; padding: 8px 12px; color: var(--ink); background: white; border: 1px solid #8b9daf; border-radius: 5px; max-width: 100%; }
+    dialog { color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 80px rgb(19 42 70 / 24%); padding: 28px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 40px); overflow: auto; }
+    dialog::backdrop { background: rgb(19 42 70 / 55%); }
+    dialog h2 { margin-bottom: 16px; }
+    dialog p { margin-bottom: 16px; }
+    dialog .actions { margin-top: 24px; }
+    dialog .check { min-height: 56px; }
+    dialog .paper { max-width: 360px; margin: 20px auto; }
+    .history-list { padding-left: 20px; font-size: 14px; }
+    .history-list li { margin-top: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 1200px) {
+      main { padding-left: 28px; padding-right: 28px; }
+      .header-meta { gap: 20px; }
+      .review-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .review-progress { grid-column: 1 / -1; min-height: auto; }
+      .review-progress button { width: min(100%, 300px); }
+      .review-progress hr { margin-top: 24px; }
+      .content-grid { grid-template-columns: minmax(0, 1fr) 270px; }
+    }
+    @media (max-width: 900px) {
+      .app-layout { grid-template-columns: 180px minmax(0, 1fr); }
+      .sidebar { min-height: 0; }
+      .header-meta .loan-label { display: none; }
+      .content-grid { grid-template-columns: minmax(0, 1fr); }
+      .side-card { min-height: auto; }
+      .side-card .side-note { margin-top: 24px; }
+      .side-card .full-button { margin-top: 24px; }
+      .card { min-height: auto; }
+      .review-card { min-height: 614px; }
+      .steps { padding: 16px; gap: 12px; }
+      .steps li { gap: 8px; }
+      .title-row { flex-wrap: wrap; }
+      h1 { font-size: 28px; line-height: 38px; }
+      .review-grid { grid-template-columns: minmax(0, 1fr); }
+      .source-card { min-height: 0; }
+    }
+    @media (max-width: 600px) {
+      .chrome { display: none; }
+      .app-header { padding: 14px 16px; gap: 12px; }
+      .brand-title { font-size: 17px; }
+      .header-meta .badge, .header-meta .help-button, .staff > span:last-child { display: none; }
+      .app-layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { padding: 10px 16px; }
+      .sidebar > .eyebrow, .sidebar hr, .sidebar .session, .sidebar-bottom { display: none; }
+      .nav-links { display: flex; gap: 8px; margin: 0; }
+      .nav-links li { flex: 1; min-width: 0; }
+      .nav-links button { justify-content: center; padding: 10px 6px; gap: 6px; font-size: 12px; }
+      .nav-links .icon { display: none; }
+      main { padding: 20px 16px 16px; min-height: 0; }
+      h1 { font-size: 26px; line-height: 35px; }
+      .subtitle { margin-top: 10px; }
+      .steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .banner { padding-right: 14px; }
+      .card { padding: 22px 20px; }
+      .card-head { flex-wrap: wrap; gap: 12px; }
+      .dropzone { padding: 20px 12px; }
+      .dropzone h3 { font-size: 18px; }
+      button { max-width: 100%; }
+      .actions { align-items: stretch; }
+      .actions > button { flex: 1 1 100%; min-width: 0 !important; }
+      .document-row { padding: 14px; gap: 12px; }
+      .processing-progress, .process-row { margin-left: 0; margin-right: 0; }
+      .summary-values div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .review-card { min-height: auto; }
+      .document-canvas { padding: 16px 12px; min-height: 0; }
+      .paper { padding: 20px 16px; }
+      .identity-block { gap: 10px; flex-wrap: wrap; }
+      .comparison { margin-top: 24px; }
+      .timeline { margin-left: 0; margin-right: 0; gap: 12px; }
+      .timeline li { font-size: 11px; }
+      .exception-card .actions { margin-top: 24px; }
+      .error-field { margin-top: 24px; }
+      .disagreement { margin-top: 30px; }
+      .manual-explanation { font-size: 16px; }
+      .demo-controls { padding: 18px 16px; }
+      .demo-control-grid > label, .demo-control-grid > button { width: 100%; }
+      .footer { overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to document review</a>
+  <div class="chrome" aria-label="Illustrative browser chrome">
+    <div class="tab-strip"><span>Branch document workbench</span><span class="small">Desktop browser concept</span></div>
+    <div class="address-row">
+      <button class="chrome-button" id="browser-back" type="button" aria-label="Previous prototype screen" disabled><span class="icon i18"><img src="./prototype-figma-assets/back.svg" alt=""></span></button>
+      <button class="chrome-button" data-action="reset-dialog" type="button" aria-label="Reset synthetic demo"><span class="icon i18"><img src="./prototype-figma-assets/refresh.svg" alt=""></span></button>
+      <div class="address"><span class="icon"><img src="./prototype-figma-assets/lock.svg" alt=""></span><span>lending.example / staff / document-review</span></div><span class="demo-word">DEMO</span>
+    </div>
+  </div>
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">L</span><div><p class="brand-title">Lending workspace</p><p class="small">Branch operations</p></div></div>
+    <div class="header-meta"><span class="small loan-label">Personal loans</span><span class="badge amber">Synthetic design draft</span><button class="help-button" data-action="help" type="button" aria-label="About this synthetic prototype"><span class="icon i22"><img src="./prototype-figma-assets/help.svg" alt=""></span></button><div class="staff"><span class="avatar" aria-hidden="true">ST</span><span>Staff</span></div></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <p class="eyebrow">WORKSPACE</p>
+      <nav aria-label="Primary"><ul class="nav-links">
+        <li><button data-action="overview" type="button"><span class="icon i20"><img src="./prototype-figma-assets/grid.svg" alt=""></span>Overview</button></li>
+        <li><button id="nav-review" data-action="workbench" type="button" aria-current="page"><span class="icon i20"><img src="./prototype-figma-assets/doc.svg" alt=""></span>Document review</button></li>
+        <li><button data-action="activity" type="button"><span class="icon i20"><img src="./prototype-figma-assets/clock.svg" alt=""></span>Activity</button></li>
+      </ul></nav>
+      <hr>
+      <div class="session"><p class="eyebrow" style="padding:0">PRACTICE SESSION</p><h2>Synthetic packet A</h2><p>No customer information<br>No bank connection</p></div>
+      <div class="sidebar-bottom"><strong><span class="icon i20"><img src="./prototype-figma-assets/lock.svg" alt=""></span>Staff-assisted only</strong><p>Illustrative navigation<br>Not a live application</p></div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <details class="demo-controls" id="demo-controls">
+    <summary>Prototype controls and evidence sources</summary>
+    <p>These controls are outside the product design. Everything is synthetic and kept in memory. There is no upload, network request, account access, real OCR, email or submission. Use fictional text only. Reload or reset clears this draft. Desktop-browser delivery and all controls remain assumptions awaiting human review.</p>
+    <div class="demo-control-grid">
+      <label>Extraction scenario<select id="scenario"><option value="normal">Standard / comparison unavailable</option><option value="missing">Unreadable income field</option><option value="mismatch">Comparison disagreement</option><option value="failure">Extraction failure</option></select></label>
+      <label>Simulated handoff response<select id="handoff-outcome"><option value="unknown">Unknown / reconcile first</option><option value="confirmed">Confirmed demo receipt</option><option value="failed">Failed / explicit retry</option></select></label>
+      <label>Preview a design screen<select id="preview-screen"><option value="intake">HF01 Document intake</option><option value="processing">HF02 Extraction in progress</option><option value="review">HF03 Field review</option><option value="exception">HF04 Exceptions</option><option value="summary">HF05 Review summary</option><option value="outcome">HF06 Unknown handoff</option><option value="manual">HF07 Manual support</option><option value="guidance">HF08 Procedural guidance</option></select></label>
+      <button type="button" data-action="preview" class="secondary">Load synthetic preview</button><button type="button" data-action="reset-dialog" class="tertiary">Reset demo</button>
+    </div>
+    <p>Previewing resets this local demo and seeds explicitly fictional state; it is not evidence of reviewed documents. In normal use, review gates cannot be skipped.</p>
+    <p>Source: <a href="https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-5980" target="_blank" rel="noreferrer">Figma browser designs HF01-HF08</a> and the <a href="../../../research/workshop-input/leancanvas.md">Lean Canvas</a>. <a href="./sketch-structure.md">UX structure</a> and <a href="./map-journey.md">experience draft</a> govern the assumptions. Local fonts: <a href="./prototype-figma-assets/FONT-LICENSE.txt">IBM Plex Sans / SIL OFL 1.1</a>.</p>
+  </details>
+  <p id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <noscript><p style="padding:24px">JavaScript is required for this local interaction prototype. No services or uploads are provided.</p></noscript>
+  <dialog id="packet-dialog" aria-labelledby="packet-dialog-title">
+    <h2 id="packet-dialog-title">Choose synthetic documents</h2><p>No real files can be selected. This is a local sample-packet picker, not an upload.</p>
+    <label class="check"><input type="checkbox" id="pick-identity" checked>Example identity sheet / page 1</label>
+    <label class="check"><input type="checkbox" id="pick-income" checked>Example income sheet / page 2</label>
+    <p class="small">Both fictional pages are required for this demonstration. Real document requirements remain unresolved.</p>
+    <div class="actions"><button data-action="close-dialog" type="button" class="secondary">Cancel</button><button id="add-packet" data-action="add-packet" type="button">Use synthetic packet</button></div>
+  </dialog>
+  <dialog id="source-dialog" aria-labelledby="source-dialog-title"><h2 id="source-dialog-title">Inspect synthetic source</h2><div id="source-dialog-body"></div><button data-action="close-dialog" type="button">Return to the field</button></dialog>
+  <dialog id="info-dialog" aria-labelledby="info-dialog-title"><h2 id="info-dialog-title"></h2><div id="info-dialog-body"></div><button data-action="close-dialog" type="button" class="secondary">Close</button></dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset this synthetic draft?</h2><p>Local edits and review confirmations will be cleared. No data was saved or submitted.</p><div class="actions"><button data-action="close-dialog" type="button" class="secondary">Keep draft</button><button data-action="reset" type="button">Reset demo</button></div></dialog>
+  <script>
+    'use strict';
+
+    const main = document.getElementById('main');
+    const live = document.getElementById('live');
+    const fieldSpecs = [
+      { key: 'name', label: 'Example name', check: 'Name checked against source', value: 'Example pers0n', source: 'identity sheet, page 1', page: 1 },
+      { key: 'reference', label: 'Example reference', check: 'Reference checked', value: 'DEMO-ONLY', source: 'identity sheet, page 1', page: 1 },
+      { key: 'income', label: 'Example income text', check: 'Income checked against source', value: 'Example amount', source: 'income sheet, page 2', page: 2 }
+    ];
+    const views = {
+      intake: ['Prepare your document packet', 'Add permitted documents, then create a draft for staff review. Sample content only.', 0],
+      processing: ['Preparing your review draft', 'Processing does not mean verification. Every extracted field still needs staff review.', 0],
+      review: ['Review the proposed information', 'Compare each field with its source. Correct it, then mark it reviewed.', 1],
+      exception: ['Resolve information that needs attention', 'Missing information and comparison disagreements need explicit staff handling.', 1],
+      summary: ['Check the final review summary', 'Make a deliberate handoff decision. You can return to corrections at any time before confirmation.', 2],
+      outcome: ['Check the handoff status before retrying', 'An unknown result is not an accepted application. Reconcile the authoritative system status.', 2],
+      manual: ['Continue through a safe manual route', 'Pause automation without removing the applicant from the ordinary lending process.', 1],
+      guidance: ['Get guidance, then return to field review', 'Conditional research concept: a staff-invoked procedural assistant, not a case-processing agent.', 1]
+    };
+    let timer = null;
+    let sourceReturn = 'field-name';
+    let dialogReturn = null;
+    let state = initialState();
+
+    function initialState() {
+      return { view: 'intake', packet: false, extracted: false, busy: false, fields: fieldSpecs.map(field => ({ ...field, reviewed: false })), issue: null, comparison: 'unavailable', resolved: false, confirm: false, handoff: 'draft', sourcePage: 1, manualReturn: 'review', history: [], activity: [] };
+    }
+
+    function escapeText(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    }
+
+    function icon(name, size = '') {
+      return `<span class="icon ${size}" aria-hidden="true"><img src="./prototype-figma-assets/${name}.svg" alt=""></span>`;
+    }
+
+    function button(label, action, style = '', disabled = false, extra = '') {
+      return `<button type="button" data-action="${action}" class="${style}" ${disabled ? 'disabled' : ''} ${extra}>${label}</button>`;
+    }
+
+    function banner(title, description, amber = false) {
+      return `<section class="banner ${amber ? 'amber' : ''}" aria-label="${escapeText(title)}">${icon(amber ? 'alert' : 'lock')}<h2>${title}</h2><p>${description}</p></section>`;
+    }
+
+    function sideCard(title, items, note, action = '', hint = '') {
+      return `<aside class="card side-card"><h2>${title}</h2><ul class="side-list">${items.map(item => `<li>${item}</li>`).join('')}</ul><p class="side-note">${note}</p>${action}${hint ? `<p class="button-hint">${hint}</p>` : ''}</aside>`;
+    }
+
+    function record(message) {
+      state.activity.push(message);
+      live.textContent = message;
+    }
+
+    function isLocked() {
+      return ['unknown', 'confirmed'].includes(state.handoff);
+    }
+
+    function ready() {
+      return state.packet && state.extracted && !state.busy && state.fields.every(field => field.reviewed && field.value.trim()) && !state.issue && (state.comparison !== 'mismatch' || state.resolved);
+    }
+
+    function navigate(view, message = '') {
+      if (!Object.hasOwn(views, view)) throw new Error('Unknown prototype view.');
+      if (isLocked() && view !== 'outcome') {
+        record('The handoff is locked. Reconcile its outcome, or reset the synthetic demo.');
+        return;
+      }
+      if (state.view !== view) state.history.push(state.view);
+      state.view = view;
+      render();
+      document.getElementById('page-title').focus();
+      if (message) record(message);
+    }
+
+    function paper(page) {
+      if (page === 2) return `<div class="paper"><p class="paper-eyebrow">SYNTHETIC INCOME SHEET</p><div class="source-highlight"><span>Income text on page 2</span><strong>Example amount</strong></div><p class="paper-note">This sample is a transcription aid, not financial evidence. No real income data.</p></div>`;
+      return `<div class="paper"><p class="paper-eyebrow">SYNTHETIC IDENTITY SHEET</p><div class="identity-block"><div class="portrait-placeholder" aria-hidden="true"></div><div><h3>Example person</h3><p>Reference<br>DEMO-ONLY</p></div></div><div class="source-highlight"><span>Name on document</span><strong>Example person</strong></div><p class="paper-note">No real identity data</p></div>`;
+    }
+
+    function intakeView() {
+      return `${banner('Synthetic practice workspace', 'No real upload or bank connection. Document formats and limits require operations approval.')}<div class="content-grid"><section class="card"><div class="card-head"><h2>Documents</h2><span class="badge">2 example pages</span></div><div class="dropzone">${icon('upload', 'i28')}<h3>Choose the documents to review</h3><p>Choose files using a picker. Dragging must not be the only option.</p>${button(state.packet ? 'Change sample packet' : 'Choose documents', 'choose-packet')}</div><div class="document-list">${['identity', 'income'].map((name, i) => `<div class="document-row">${icon('doc')}<div><p class="document-title">Example ${name} sheet</p><p class="document-meta">Page ${i + 1} / synthetic document / ${state.packet ? 'added locally' : 'not yet added'}</p></div></div>`).join('')}</div></section>${sideCard('Before you continue', ['01&nbsp; Use permitted sources', '02&nbsp; Check document completeness', '03&nbsp; Keep human review in place'], 'Document types and acceptance<br>rules are still open questions.', button('Start extraction', 'extract', 'full-button', !state.packet), state.packet ? 'Synthetic packet ready. No real files loaded.' : 'Add permitted documents first.')}</div>`;
+    }
+
+    function processingView() {
+      return `${banner('Extraction in progress', 'Illustrative state only. No processing service is running and no speed claim is made.')}<div class="content-grid"><section class="card processing-card"><div class="hero-icon">${icon('doc', 'i42')}</div><div class="processing-copy"><h2>Reading the synthetic packet</h2><p>Results will appear as proposals, never verified facts.</p></div><div class="processing-progress"><label class="sr-only" for="extraction-progress">Illustrative extraction progress, not measured</label><progress id="extraction-progress" max="100" value="53"></progress></div><div class="process-row"><span>Identity sheet</span><span class="badge">Reading</span></div><div class="process-row"><span>Income sheet</span><span class="small">Waiting</span></div><div class="actions">${button('Cancel processing', 'cancel', 'secondary')}</div></section>${sideCard('Next: staff review', ['Inspect source context', 'Correct proposed values', 'Resolve missing information', 'Confirm the final draft'], 'Errors or unreadable pages<br>lead to a visible recovery path.<br>No information is guessed.')}</div>`;
+    }
+
+    function fieldMarkup(field) {
+      const hint = field.key === 'name' ? 'Sample error: inspect source, identity sheet p1.' : `Source: ${field.source}`;
+      return `<div class="field"><label for="field-${field.key}">${field.label}</label><input id="field-${field.key}" data-field="${field.key}" type="text" maxlength="80" autocomplete="off" spellcheck="false" value="${escapeText(field.value)}" aria-invalid="${!field.value.trim()}" aria-describedby="hint-${field.key}"><p class="field-hint" id="hint-${field.key}">${field.value.trim() ? hint : 'Missing value. Inspect the synthetic source or pause.'}</p><label class="check"><input data-review="${field.key}" type="checkbox" ${field.reviewed ? 'checked' : ''} ${!field.value.trim() ? 'disabled' : ''}>${field.check}</label></div>`;
+    }
+
+    function reviewView() {
+      const count = state.fields.filter(field => field.reviewed).length;
+      return `<div class="review-grid"><section class="card review-card source-card"><h2>Source document</h2><div class="source-meta"><label class="sr-only" for="source-page">Synthetic source page</label><select id="source-page"><option value="1" ${state.sourcePage === 1 ? 'selected' : ''}>Identity sheet / page 1 of 2</option><option value="2" ${state.sourcePage === 2 ? 'selected' : ''}>Income sheet / page 2 of 2</option></select></div><div class="document-canvas" id="source-paper">${paper(state.sourcePage)}</div><div class="source-actions">${button('Inspect source', 'inspect-source', 'tertiary')}<p>Focus returns to the related field.<br>Source alternatives need testing.</p></div></section><section class="card review-card"><h2>Extracted fields</h2><p class="kicker">SYNTHETIC / NOT VERIFIED</p><div class="field-list">${state.fields.map(fieldMarkup).join('')}</div><div class="comparison"><strong>${state.comparison === 'mismatch' ? 'Comparison disagreement' : 'Comparison unavailable'}</strong><p>${state.comparison === 'mismatch' ? (state.resolved ? 'Fictional discrepancy acknowledged. Not a bank verification.' : 'Resolve the fictional discrepancy before continuing.') : 'No connection. Not proof of authenticity or eligibility.'}</p>${state.comparison === 'mismatch' ? button('Review exception', 'exception', 'text-button') : ''}</div></section><aside class="card side-card review-progress"><p class="eyebrow">YOUR REVIEW</p><h2 id="review-count">${count} of 3 fields</h2><p class="small">Checked against source</p><label class="sr-only" for="review-progress">Fields reviewed</label><progress id="review-progress" max="3" value="${count}"></progress><p class="blockers" id="review-blockers">${blockerText()}</p>${button('Review summary', 'summary', '', !ready(), 'id="review-summary" aria-describedby="review-blockers"')}<hr><h3>You remain in control</h3><p class="assurance">No automatic approval. Changes<br>require affected re-review.</p></aside></div>`;
+    }
+
+    function blockerText() {
+      if (!state.fields.every(field => field.value.trim())) return 'A field is missing. Inspect the source or use a manual route.';
+      if (state.comparison === 'mismatch' && !state.resolved) return 'Resolve the fictional comparison disagreement before continuing.';
+      if (!ready()) return 'Review all fields and resolve any exception before continuing.';
+      return 'All sample fields reviewed. Open the summary for a deliberate handoff decision.';
+    }
+
+    function exceptionView() {
+      const field = state.fields.find(item => item.key === 'income');
+      const failure = state.issue === 'failure';
+      return `${banner(failure ? 'Extraction failed / no result completed' : 'Review paused for an exception', failure ? 'The sample simulation failed. Retry explicitly with the synthetic packet or pause for manual support.' : 'An unreadable value is not zero. A disagreement is not a fraud or eligibility decision.', true)}<div class="content-grid"><section class="card exception-card"><div class="card-head"><h2>${failure ? 'Processing could not complete' : 'Example income sheet'}</h2><span class="badge amber">Action needed</span></div>${failure ? `<div class="pause-reason">Simulated extraction failure. No result is treated as reviewed or accepted.</div>` : `<div class="error-field"><label class="field-label" for="exception-income">Example income text</label><input id="exception-income" data-field="income" type="text" maxlength="80" value="${escapeText(field.value)}" placeholder="Not available" aria-invalid="${!field.value.trim()}" aria-describedby="exception-error" autocomplete="off"><span class="error-indicator" aria-hidden="true"><img src="./prototype-figma-assets/error.svg" alt=""></span><p class="error-message" id="exception-error">${field.value.trim() ? 'Verify this fictional value against its synthetic source.' : 'Unreadable value. Inspect source or seek manual support.'}</p></div><div class="disagreement">${icon('alert')}<div><strong>${state.comparison === 'mismatch' ? 'Comparison disagreement / synthetic example' : 'Source quality needs review / synthetic example'}</strong><p>${state.comparison === 'mismatch' ? 'Stored and document values differ. Source authority, freshness and permission to proceed still require an approved operations policy.' : 'No value was inferred. Use the readable synthetic source to correct the field, or continue through the approved manual route.'}</p></div></div>${state.comparison === 'mismatch' ? `<label class="check acknowledgement"><input id="resolve-comparison" type="checkbox" ${state.resolved ? 'checked' : ''}>I checked this fictional discrepancy against the synthetic source. This is not an approved bank rule.</label>` : ''}`}<div class="actions">${button(failure ? 'Retry synthetic extraction' : 'Return to source', failure ? 'retry' : 'return-source', 'secondary')}${button('Use manual route', 'manual', 'tertiary')}</div></section>${sideCard('Do not bypass review', ['Inspect the source', 'Correct only from evidence', 'Ask the authorized owner', 'Use an approved manual route'], '', button('Continue to handoff', 'summary', 'full-button', !ready()), 'BLOCKED until review is complete.<br>Exact proceed/stop rule is open.')}</div>`;
+    }
+
+    function summaryView() {
+      return `<div class="content-grid"><section class="card summary-card tall-card"><h2>Reviewed draft</h2><p class="kicker">SYNTHETIC PACKET A / EXAMPLE VALUES</p><dl class="summary-values">${state.fields.map(field => `<div><dt>${field.label}</dt><dd>${escapeText(field.value)}</dd></div>`).join('')}</dl><div class="inline-warning"><strong>${state.comparison === 'mismatch' ? 'Fictional discrepancy acknowledged' : 'Comparison unavailable'}</strong><p>Permission to proceed without comparison is unresolved. This is not approved policy.</p></div><label class="check"><input id="confirm-handoff" type="checkbox" ${state.confirm ? 'checked' : ''}>I inspected the draft and choose to confirm the handoff.</label><p class="small">Document, field, comparison or relevant procedure changes require affected re-review.</p>${button('Back to corrections', 'review', 'secondary')}</section><aside class="card side-card confirmation-card tall-card">${icon('lock', 'i28')}<h2>A human decision point</h2><p>Review confirmation is not<br>loan approval.<br><br>No submission is performed<br>by this design.</p><hr><h3>Confirmation required</h3><p class="confirmation-hint">The checkbox starts unchecked.<br>No accept-all shortcut.</p>${button('Confirm handoff', 'handoff', 'full-button', !state.confirm || !ready(), 'id="confirm-button"')}<p class="button-hint">Enable only after required checks<br>and approved policy gates.</p></aside></div>`;
+    }
+
+    function outcomeView() {
+      const confirmed = state.handoff === 'confirmed';
+      const failed = state.handoff === 'failed';
+      const title = confirmed ? 'Demo handoff confirmed / no real submission' : failed ? 'Demo handoff failed / explicit retry required' : 'Handoff outcome unknown';
+      const description = confirmed ? 'Fictional receipt only. Nothing was submitted and no bank record was updated.' : failed ? 'No acceptance was recorded. Inspect the summary and explicitly confirm before a safe demo retry.' : 'Do not submit again. There is no confirmed receipt for this synthetic state.';
+      return `${banner(title, description, !confirmed)}<div class="content-grid"><section class="card outcome-card"><div class="hero-icon amber">${icon('clock', 'i44')}</div><div class="outcome-copy"><h2>${confirmed ? 'Synthetic receipt checked' : failed ? 'Return to the reviewed draft' : 'Waiting for an authorized status check'}</h2><p>${confirmed ? 'This is not a bank receipt or loan decision. Reset the demo to explore another scenario.' : 'The draft has not been marked accepted or complete.<br>Check status through the approved route before taking any further action.'}</p></div><ol class="timeline"><li>Draft reviewed</li><li>Handoff attempted</li><li>${confirmed ? 'Demo confirmed' : failed ? 'Demo failed' : 'Outcome unknown'}</li></ol><div class="actions spread">${confirmed ? button('Start another demo', 'reset-dialog') : failed ? button('Return to summary', 'retry-handoff') : button('Check authorized status', 'reconcile')}${button('Submit again', 'handoff', 'secondary', true)}</div></section>${sideCard('No duplicate attempts', ['01&nbsp; Preserve the reviewed draft', '02&nbsp; Reconcile authoritative status', '03&nbsp; Retry only if explicitly safe'], 'Confirmed receipt and failed<br>handoff need their own states.<br><br>Authority and duplicate-prevention<br>rules are not yet approved.')}</div>`;
+    }
+
+    function manualView() {
+      return `${banner('Paused, not completed', 'No task, message or approval has been created. Preserve context and involve the authorized owner.', true)}<div class="content-grid"><section class="card manual-card"><h2>Request human assistance</h2><p class="field-label">Reason for pause</p><p class="pause-reason">Source cannot be read or a critical exception remains unresolved.</p><p class="manual-explanation">The authorized operations owner defines the next safe step.<br>Keep permitted draft context and provide an accessible correction or complaint route.</p><p class="inline-warning">Owner, response expectation and applicant recourse: open decisions.</p><div class="actions spread">${button('Return to the draft', 'resume', 'secondary')}${button('Request manual help', 'request-help')}</div></section>${sideCard('Keep staff in control', ['No review bypass', 'No silent loss of corrections', 'No automated lending verdict', 'No customer information in chat'], 'Manual routing and session<br>recovery remain proposals,<br>not functioning integrations.')}</div>`;
+    }
+
+    function guidanceView() {
+      return `${banner('Research candidate / no approved knowledge source', 'Need, Copilot or Teams host, permissions and licensing are unvalidated. Never enter customer details.')}<div class="content-grid"><section class="card guidance-card"><div class="card-head"><div class="guidance-title">${icon('message', 'i28')}<h2>Review guidance</h2></div><span class="badge">Research concept</span></div><p class="question-bubble">What should I check before a document handoff?</p><div class="answer-bubble"><h3>I cannot verify the applicable procedure yet.</h3><p>No approved source, version or owner is supplied.<br>Ask the authorized procedure owner rather than rely on generated guidance.<br>A response must cite approved knowledge and make uncertainty explicit.</p></div><div class="actions spread">${button('Open approved source', 'unavailable-source', 'tertiary', true)}${button('Return to field review', 'review')}</div></section>${sideCard('Procedures, not cases', ['No applicant documents', 'No income or account data', 'No automated submission', 'No eligibility or fraud judgment'], 'Compare against a static checklist<br>and existing approved tools.<br>No validated benefit claimed.')}</div>`;
+    }
+
+    const renderers = { intake: intakeView, processing: processingView, review: reviewView, exception: exceptionView, summary: summaryView, outcome: outcomeView, manual: manualView, guidance: guidanceView };
+
+    function render() {
+      const [title, subtitle, stage] = views[state.view];
+      const badge = state.view === 'review' ? '<span class="badge amber">Needs staff review</span>' : state.view === 'summary' ? '<span class="badge teal">Ready for final check</span>' : '';
+      main.innerHTML = `<p class="breadcrumb">Workspace&nbsp; /&nbsp; Personal loans&nbsp; /&nbsp; Document review</p><div class="title-row"><h1 class="page-heading" id="page-title" tabindex="-1">${title}</h1>${badge}</div><p class="subtitle">${subtitle}</p><ol class="steps" aria-label="Review stages">${['Add documents', 'Review information', 'Confirm handoff'].map((label, i) => `<li ${i === stage ? 'aria-current="step"' : ''}><span class="step-number">${i + 1}</span>${label}</li>`).join('')}</ol><div id="view-body" data-view="${state.view}">${renderers[state.view]()}</div><footer class="footer"><p>ASSUMED DESIGN&nbsp; /&nbsp; 2026-11-30&nbsp; /&nbsp; Lean Canvas LC-P, LC-U, LC-O, LC-C, LC-G&nbsp; /&nbsp; Awaiting human review</p><p>Layout and desktop channel are design proposals. No processing, submission, authentication or conformance claim.</p></footer>`;
+      document.getElementById('browser-back').disabled = !state.history.length || state.busy || isLocked();
+      document.getElementById('scenario').disabled = state.busy || isLocked();
+      document.getElementById('handoff-outcome').disabled = isLocked();
+      document.title = `${title} | Figma prototype`;
+    }
+
+    function updateReview() {
+      const count = state.fields.filter(field => field.reviewed).length;
+      const progress = document.getElementById('review-progress');
+      if (progress) {
+        progress.value = count;
+        document.getElementById('review-count').textContent = `${count} of 3 fields`;
+        document.getElementById('review-blockers').textContent = blockerText();
+        document.getElementById('review-summary').disabled = !ready();
+      }
+    }
+
+    function openDialog(id, origin = document.activeElement) {
+      dialogReturn = origin;
+      document.getElementById(id).showModal();
+    }
+
+    function info(title, html) {
+      document.getElementById('info-dialog-title').textContent = title;
+      document.getElementById('info-dialog-body').innerHTML = html;
+      openDialog('info-dialog');
+    }
+
+    function resetDemo() {
+      clearTimeout(timer);
+      timer = null;
+      state = initialState();
+      for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+      document.getElementById('scenario').value = 'normal';
+      document.getElementById('handoff-outcome').value = 'unknown';
+      render();
+      document.getElementById('page-title').focus();
+      record('Synthetic demo reset. No values were saved or submitted.');
+    }
+
+    function seedExtraction(scenario) {
+      state.extracted = scenario !== 'failure';
+      state.fields = fieldSpecs.map(field => ({ ...field, value: scenario === 'missing' && field.key === 'income' ? '' : field.value, reviewed: false }));
+      state.issue = scenario === 'failure' ? 'failure' : scenario === 'missing' ? 'missing' : null;
+      state.comparison = scenario === 'mismatch' ? 'mismatch' : 'unavailable';
+      state.resolved = false;
+      state.confirm = false;
+      state.sourcePage = 1;
+    }
+
+    function startExtraction(scenario = document.getElementById('scenario').value) {
+      if (!state.packet || state.busy || isLocked()) return;
+      state.busy = true;
+      state.extracted = false;
+      state.fields.forEach(field => { field.reviewed = false; });
+      state.confirm = false;
+      navigate('processing', 'Simulating extraction of built-in examples. No real documents are processed.');
+      timer = setTimeout(() => {
+        timer = null;
+        state.busy = false;
+        seedExtraction(scenario);
+        navigate(scenario === 'normal' ? 'review' : 'exception', scenario === 'normal' ? 'Synthetic results ready. Check the deliberate name error against the source and review all three fields.' : 'A synthetic exception needs attention. No field was silently approved.');
+      }, 1400);
+    }
+
+    function changeField(input) {
+      if (isLocked()) return;
+      const field = state.fields.find(item => item.key === input.dataset.field);
+      const wasReviewed = field.reviewed;
+      field.value = input.value;
+      field.reviewed = false;
+      state.confirm = false;
+      if (state.comparison === 'mismatch') state.resolved = false;
+      if (field.key === 'income' && state.issue === 'missing' && field.value.trim()) state.issue = null;
+      if (!field.value.trim()) state.issue = 'missing';
+      if (state.issue === 'missing' && state.fields.every(item => item.value.trim())) state.issue = null;
+      input.setAttribute('aria-invalid', String(!field.value.trim()));
+      const checkbox = main.querySelector(`[data-review="${field.key}"]`);
+      if (checkbox) { checkbox.checked = false; checkbox.disabled = !field.value.trim(); }
+      const hint = document.getElementById(`hint-${field.key}`);
+      if (hint) hint.textContent = field.value.trim() ? `Source: ${field.source}. Use fictional text only.` : 'Missing value. Inspect the synthetic source or pause.';
+      const exceptionError = document.getElementById('exception-error');
+      if (exceptionError) exceptionError.textContent = field.value.trim() ? 'Verify this fictional value against its synthetic source.' : 'Unreadable value. Inspect source or seek manual support.';
+      updateReview();
+      if (wasReviewed) record(`${field.label} changed. Its review was cleared; inspect and confirm it again.`);
+    }
+
+    function preview() {
+      const view = document.getElementById('preview-screen').value;
+      resetDemo();
+      if (view !== 'intake') { state.packet = true; seedExtraction(view === 'exception' ? 'missing' : 'normal'); }
+      if (['summary', 'outcome'].includes(view)) {
+        state.fields.forEach(field => { field.value = field.key === 'name' ? 'Example person' : field.value; field.reviewed = true; });
+      }
+      if (view === 'outcome') state.handoff = 'unknown';
+      if (view === 'processing') {
+        state.extracted = false;
+        state.busy = true;
+        state.view = 'processing';
+        render();
+        record('Static HF02 preview. Cancel returns to intake. No processing is running.');
+        return;
+      }
+      state.view = view;
+      render();
+      document.getElementById('page-title').focus();
+      record('Synthetic preview loaded from prototype controls. Any pre-reviewed values are seeded examples, not user evidence.');
+    }
+
+    const actions = {
+      'choose-packet': () => {
+        if (isLocked()) return;
+        document.getElementById('pick-identity').checked = true;
+        document.getElementById('pick-income').checked = true;
+        document.getElementById('add-packet').disabled = false;
+        openDialog('packet-dialog');
+      },
+      'add-packet': () => {
+        if (isLocked() || !document.getElementById('pick-identity').checked || !document.getElementById('pick-income').checked) return;
+        state.packet = true;
+        state.extracted = false;
+        state.fields.forEach(field => { field.reviewed = false; });
+        state.confirm = false;
+        document.getElementById('packet-dialog').close();
+        render();
+        main.querySelector('[data-action="extract"]').focus();
+        record('Two synthetic pages added locally. No real file was opened or uploaded.');
+      },
+      extract: () => startExtraction(),
+      cancel: () => {
+        clearTimeout(timer); timer = null; state.busy = false; state.extracted = false;
+        navigate('intake', 'Simulation cancelled. The packet remains; all review confirmations are cleared.');
+      },
+      retry: () => { document.getElementById('scenario').value = 'normal'; startExtraction('normal'); },
+      review: () => {
+        if (!state.extracted) { record('Extract the synthetic packet before opening field review.'); return; }
+        navigate('review', 'Returned to the draft. No review has been bypassed.');
+      },
+      'return-source': () => { state.sourcePage = 2; navigate('review', 'Inspect the income source and correct the missing value before review.'); },
+      exception: () => navigate('exception'),
+      summary: () => {
+        if (!ready()) { record('Handoff summary blocked. Complete individual checks and resolve the exception first.'); return; }
+        state.confirm = false;
+        navigate('summary', 'Summary opened. Explicit confirmation is required for a simulated handoff.');
+      },
+      handoff: () => {
+        if (!ready() || !state.confirm || isLocked() || state.view !== 'summary') { record('Handoff blocked. Reviewed fields and fresh explicit confirmation are required.'); return; }
+        state.handoff = document.getElementById('handoff-outcome').value;
+        state.confirm = false;
+        navigate('outcome', 'Simulated handoff only. No application was submitted.');
+      },
+      reconcile: () => {
+        if (state.handoff !== 'unknown') return;
+        state.handoff = 'confirmed';
+        render(); document.getElementById('page-title').focus();
+        record('Demo reconciliation returned a fictional confirmed result. No retry or real submission occurred.');
+      },
+      'retry-handoff': () => {
+        if (state.handoff !== 'failed') return;
+        state.handoff = 'draft'; state.confirm = false;
+        navigate('summary', 'Failed demo handoff returned to the summary. Inspect and explicitly confirm before retrying.');
+      },
+      manual: () => { state.manualReturn = state.view; navigate('manual', 'Automation paused. No manual task or message was created.'); },
+      resume: () => navigate(state.extracted ? (state.manualReturn === 'exception' ? 'exception' : 'review') : 'intake', 'Returned to the saved in-memory draft. Unresolved checks remain open.'),
+      'request-help': () => info('Manual help is not connected', '<p>No task, message or approval was created. The operations owner, approved route, response expectation and applicant recourse must be defined before implementation.</p><p>Your synthetic draft remains in memory. Close this message and return to the draft when appropriate.</p>'),
+      'inspect-source': () => {
+        if (!state.extracted) return;
+        document.getElementById('source-dialog-body').innerHTML = paper(state.sourcePage);
+        openDialog('source-dialog', document.getElementById(sourceReturn) || document.activeElement);
+      },
+      guidance: () => navigate('guidance', 'Optional procedural-guidance concept. No customer or case data may be entered.'),
+      workbench: () => {
+        if (state.busy) { record('Processing is in progress. Cancel it before leaving this stage.'); return; }
+        navigate(isLocked() ? 'outcome' : state.extracted ? 'review' : 'intake');
+      },
+      overview: () => info('Synthetic prototype overview', '<p>This new prototype follows Figma screens HF01-HF08: add examples, simulate extraction, review/correct each field, handle exceptions, confirm a draft, reconcile an outcome, request manual support and explore procedural guidance.</p><p>Use the prototype controls below the application to preview a screen or select a synthetic failure scenario. Native Copilot, Teams and bank integrations are not implemented.</p>'),
+      activity: () => info('Local demo activity', state.activity.length ? `<ol class="history-list">${state.activity.map(item => `<li>${escapeText(item)}</li>`).join('')}</ol><p class="small">Only generic demo events are listed, not field values. Reset clears them.</p>` : '<p>No synthetic actions yet. Activity exists only in this page memory.</p>'),
+      help: () => info('About this prototype', '<p>Use built-in fictional documents only. Nothing is uploaded, stored or submitted. Review is per field; edits invalidate the affected review. Unknown handoff outcomes block duplicate attempts.</p><p>The Figma screens and proposed controls are not observed user evidence, approved policy, accessibility certification or a working financial service. Human review is pending.</p><p><button type="button" data-action="guidance" class="tertiary">Explore procedural guidance concept</button></p>'),
+      'reset-dialog': () => openDialog('reset-dialog'),
+      reset: resetDemo,
+      preview,
+      'close-dialog': () => { document.querySelector('dialog[open]')?.close(); }
+    };
+
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button[data-action]');
+      if (!target || target.disabled) return;
+      const action = target.dataset.action;
+      if (!Object.hasOwn(actions, action)) throw new Error(`Unknown prototype action: ${action}`);
+      if (action === 'guidance' && document.getElementById('info-dialog').open) document.getElementById('info-dialog').close();
+      actions[action]();
+    });
+
+    main.addEventListener('input', event => {
+      if (event.target.matches('input[data-field]')) changeField(event.target);
+    });
+
+    main.addEventListener('focusin', event => {
+      if (event.target.matches('[data-field]')) {
+        const field = state.fields.find(item => item.key === event.target.dataset.field);
+        sourceReturn = event.target.id;
+        state.sourcePage = field.page;
+        const paperElement = document.getElementById('source-paper');
+        if (paperElement) { paperElement.innerHTML = paper(field.page); document.getElementById('source-page').value = String(field.page); }
+      }
+    });
+
+    main.addEventListener('change', event => {
+      const input = event.target;
+      if (input.matches('[data-review]')) {
+        const field = state.fields.find(item => item.key === input.dataset.review);
+        field.reviewed = Boolean(input.checked && field.value.trim());
+        state.confirm = false;
+        updateReview();
+        record(`${field.label}: ${field.reviewed ? 'reviewed against the synthetic source' : 'review reopened'}.`);
+      } else if (input.id === 'confirm-handoff') {
+        state.confirm = input.checked;
+        document.getElementById('confirm-button').disabled = !state.confirm || !ready();
+      } else if (input.id === 'resolve-comparison') {
+        state.resolved = input.checked;
+        render();
+        document.getElementById('resolve-comparison').focus();
+        record(state.resolved ? 'Fictional discrepancy acknowledged. Individual review is still required.' : 'Fictional discrepancy reopened.');
+      } else if (input.id === 'source-page') {
+        state.sourcePage = Number(input.value);
+        document.getElementById('source-paper').innerHTML = paper(state.sourcePage);
+        record(`Showing synthetic source page ${state.sourcePage}.`);
+      }
+    });
+
+    for (const id of ['pick-identity', 'pick-income']) document.getElementById(id).addEventListener('change', () => {
+      document.getElementById('add-packet').disabled = !document.getElementById('pick-identity').checked || !document.getElementById('pick-income').checked;
+    });
+
+    for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('close', () => {
+      if (dialogReturn?.isConnected) dialogReturn.focus();
+    });
+
+    document.getElementById('browser-back').addEventListener('click', () => {
+      if (state.busy || isLocked()) return;
+      const view = state.history.pop();
+      if (!view) return;
+      if (view === 'processing') { state.view = state.extracted ? 'review' : 'intake'; }
+      else state.view = view;
+      state.confirm = false;
+      render(); document.getElementById('page-title').focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>

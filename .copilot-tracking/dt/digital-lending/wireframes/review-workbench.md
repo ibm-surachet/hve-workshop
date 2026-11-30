@@ -103,6 +103,43 @@ Local render previews are derived evidence, not the source of truth:
 
 The Lean Canvas and written UX evidence govern scope; the projection does not validate its hypotheses. The user directed that the earlier Page 1 be left as it is when its circle was not returned during verification; no restoration was performed.
 
+## High-fidelity desktop browser projection
+
+Evidence type editable high-fidelity visual projection; date 2026-11-30; source Lean Canvas LC-P/LC-U/LC-O/LC-C/LC-G and the written UX/RAI/accessibility drafts; status assumed. Awaiting human review. The user's browser-format and UI-fix requests authorize this separate visual exploration, not a new validated production channel. The canvas still reports a staff-tablet pilot.
+
+Destination: [Digital lending - Browser hi-fi](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6228), page 22:398. Eight editable 1440 by 1060 screens use browser chrome, a shared application header/sidebar, Carbon controls, IBM Plex Sans and concept color tokens. The low-fi page and HTML prototype are unchanged by the hi-fi UI correction pass. The visual brand and layout are proposals, not approved bank identity or tested usability.
+
+* [HF01 Document intake](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-5980)
+* [HF02 Extraction](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6113)
+* [HF03 Three-field source review](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6228)
+* [HF04 Exception handling](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6425)
+* [HF05 Confirmation summary](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6568)
+* [HF06 Unknown handoff outcome](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6705)
+* [HF07 Manual support](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6826)
+* [HF08 Conditional guidance concept](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-6940)
+* [Browser concept and evidence notes](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=23-7059)
+
+UI correction findings and delivered changes:
+
+* Separated title/badge text bounds and corrected the outcome timeline label that extended beyond its card.
+* Added the third synthetic review field so the displayed fields, review count and summary agree. The example field set remains unapproved, not inferred pilot scope.
+* Set each screen's active workflow stage rather than highlighting review everywhere.
+* Standardized secondary-action colors, field/check spacing and the upload-zone/document-row padding.
+* Repositioned supporting component masters so they no longer overlap in the component area.
+* Preserved disabled unresolved-exception, unchecked-confirmation and duplicate-submission actions, along with explicit uncertainty and synthetic-content notices.
+
+Verification: a geometry audit across all eight frames found zero visible text overflow against immediate parent bounds and zero sibling-text bounding-box overlaps after correction. Intake, field-review and summary renders were visually inspected; screenshots informed spacing changes. The original eight low-fi frames were confirmed present. These are visual/document checks, not live interactions, responsive behavior, screen-reader tests or accessibility/RAI sign-off. No prototype navigation or processing behavior is implemented by these Figma screens.
+
+Derived local previews, each dated 2026-11-30, evidence type rendered projection, status assumed design, source the corresponding high-fi frame above:
+
+* [Browser intake preview](figma-browser-intake-preview.png)
+* [Browser field-review preview](figma-browser-review-preview.png)
+* [Browser summary preview](figma-browser-summary-preview.png)
+
+Screenshot-specific intake refinement on 2026-11-30: centered the upload icon, heading, helper text and picker button on the dropzone's shared axis; centered the count badge and set consistent document-row spacing. Figma geometry confirmed every upload element centers at local x=406 and remains inside the padded dropzone. The [corrected intake detail](figma-browser-intake-detail.png) is a rendered projection of HF01, evidence type visual verification, source Figma frame 23:6069, status assumed design; it was visually inspected. No workflow or evidence status changed.
+
+Button refinement on 2026-11-30: standardized all 16 high-fi button instances, including disabled states, to 48-pixel height with symmetric content padding of 24 pixels horizontally and 12 pixels vertically. Removed the inherited asymmetric 16/64-pixel content padding and the intake button's double outer gutter. All visible labels are centered horizontally and vertically, fit the padded content width, and retain the original button widths and enabled/disabled states. Figma geometry verified zero label-center offset for every button. The [disabled-button preview](figma-browser-button-padding.png), evidence type rendered projection, source HF01 Start extraction button 23:6105, date 2026-11-30, status assumed design, records this pass. Earlier full-screen previews record the prior layout checks and are not authoritative for the final button alignment; the linked editable Figma screens are current. No low-fi or HTML controls were changed.
+
 ## Human Review
 
 See the full caution in [user-research.md](../user-research.md#human-review). The authoritative current surface structure remains [sketch-structure.md](../../../ux-artifacts/digital-lending/branch-loan-ocr-review/sketch-structure.md); this separate lo-fi concept is unvalidated and does not amend that artifact.
