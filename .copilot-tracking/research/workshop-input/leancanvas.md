@@ -16,49 +16,49 @@ date: 2026-11-30
 
 ## Executive Summary
 
-* Bottom line: A lean canvas draft is recorded below, but available evidence establishes only the session topic and boundary. The business model entries are explicitly hypotheses or unknowns, not validated claims.
+* Bottom line: The session metadata and the user's proposed branch-lending workflow are recorded, including a staff-only branch tablet channel. The workflow details and business-model entries are user-provided input or hypotheses, not independently validated claims.
 * Why this matters: The artifact provides a reviewable starting structure without treating “OCR lending document” as proof of a customer problem, buyer, solution, or market.
-* Research status: Partially completed. The requested canvas is drafted; its substantive assumptions cannot be validated without approved, non-sensitive evidence.
-* Confidence and uncertainty: High confidence in the recorded session metadata; low confidence in all proposed business-model hypotheses.
+* Research status: Partially completed. The user's input specifies intended users, a staff-only tablet channel, desired outcomes, and proposed OCR workflow. Revenue and cost options are exploratory hypotheses; workflow frequency, impact, accuracy, feasibility, and commercial model still need validation.
+* Confidence and uncertainty: High confidence in the recorded session metadata and in what the user stated; low confidence that the reported problem, benefits, and proposed verification approach are representative or measurable.
 
 ## What You May Not Know
 
-The topic names a possible technology, not a confirmed problem or solution. OCR may not be the primary need; document collection, verification, exception handling, or workflow integration could matter more. These are alternatives to investigate, not findings about customers.
+The user describes branch staff spending too much time reading hard-copy lending documents and proposes OCR extraction with comparison against core banking information. The proposed channel is a tablet app used by branch staff, with customers applying through staff rather than their own devices. This clarifies the intended workflow, but it is not independently validated customer research. OCR may not be the only or primary need; document collection, verification, exception handling, and workflow integration remain alternatives to investigate. The user's aspiration to remove human checking is not an established capability or safe operating assumption.
 
 ## Findings
 
 ### Draft lean canvas: all business-model entries require validation
 
-The reviewed session context documents the topic but no customer research, product requirements, market evidence, or business-model decisions. Accordingly, the canvas separates the one recorded fact from candidate hypotheses and follow-up unknowns. No performance, demand, cost, or competitive-advantage claim is asserted.
+The session context documents the topic, and the user has supplied a description of the current workflow, intended users, proposed branch-tablet channel, desired outcome, and possible OCR approach. The user also asked for help considering revenue and costs, and described increased lending sales and customer awareness as goals. No independent customer research, product requirements, market evidence, cost data, or business-model decisions were reviewed. Accordingly, the canvas attributes these details to the user and separates them from hypotheses and follow-up unknowns. No performance, demand, cost, or competitive-advantage claim is asserted.
 
 * Questions: Q1–Q9
 * Evidence state: Partially supported claim
-* Evidence: C1 establishes the session name, topic, date, and evidence boundary; it contains session metadata only.
-* Confidence and limits: High confidence about what the context document records. Low confidence in each business-model hypothesis; no customer or market evidence was available or consulted.
+* Evidence: C1 establishes the session metadata and evidence boundary. C2 records the user's description of branch staff, lending documents, intended beneficiaries, and an OCR-plus-core-system comparison concept. C3 records the proposed tablet channel, goals, and aspiration to eliminate manual checking.
+* Confidence and limits: High confidence about what the context document records and what the user stated. The workflow assertions and expected benefits have not been independently verified; no market, financial, performance, or competitive evidence was consulted. Revenue and cost models below are options to investigate, not findings.
 
-| Lean Canvas element | Recorded fact | Candidate hypothesis (unvalidated) | Unknowns for human follow-up |
+| Lean Canvas element | User-provided input (not independently validated) | Candidate hypothesis (unvalidated) | Unknowns for human follow-up |
 |---|---|---|---|
-| Problem | The session topic is “OCR lending document.” | People involved in lending-document intake may have a problem turning submitted documents into usable information. | Which specific user problem matters; who experiences it; frequency, severity, current workaround, and measurable impact. |
-| Target customer segments | No segment is identified in the session context. | A candidate segment to investigate is organizations or teams that receive and process lending documents. | User, buyer, approver, organization type, lending workflow, and whether one or multiple segments are in scope. |
-| Value proposition | No value proposition is recorded. | An OCR-assisted workflow might reduce effort or delay in making document information usable. | Which outcome customers value, compared with what baseline, and what evidence would demonstrate it. |
-| Core offering | OCR is named in the topic; no product or feature is specified. | A candidate offering could assist with extracting information from lending documents, with human review where needed. | Document types, supported workflow, extraction and review responsibilities, integrations, and whether OCR is actually needed. |
-| Channels | No channel is recorded. | Direct discovery with relevant lending-workflow participants or a workflow/integration partner could be explored. | How intended users discover, evaluate, procure, and adopt a solution; channel ownership and constraints. |
-| Revenue model | No pricing or revenue model is recorded. | Subscription or usage-based pricing (for example, by processed document) could be compared as research options. | Payer, buying unit, willingness to pay, pricing basis, procurement route, and acceptable value threshold. |
-| Costs | No cost information is recorded. | Potential cost categories to investigate include document processing, integration, exception review, security/compliance work, and ongoing operations. | Actual cost drivers, volumes, service requirements, implementation effort, and ongoing support needs. These categories are prompts, not confirmed costs. |
-| Success metrics | No metrics, baselines, or targets are recorded. | Candidate measures might include extraction quality, processing time, exception/rework rate, and cost per completed document. | The outcome customers prioritize, operational definitions, baselines, targets, measurement method, and acceptable trade-offs. |
-| Unique advantage | No differentiator or competitive evidence is recorded. | A lending-workflow-specific advantage could be explored only if customers identify needs that existing alternatives do not meet. | Existing alternatives, defensible differentiation, evidence of customer preference, and whether any advantage can be sustained. |
+| Problem | Branch staff reportedly spend too much time reading hard-copy documents because lending requires many documents. | Manual review may slow lending-document processing; OCR may reduce processing time and errors. | Which staff and document stages are affected; frequency, time spent, error types, rework, current workaround, and measurable impact. |
+| Target customer segments | Intended users are bank branch staff helping end customers complete lending. Customers apply through staff, not directly from their own devices. | Bank lending operations may be a buyer or sponsor, while applicants are beneficiaries. | Buyer, approver, organization and lending type, staff roles, and whether the initial scope is one branch or broader. |
+| Value proposition | The stated goal is faster loan completion for end customers and value for the bank through lending. | Faster document handling could improve the applicant experience and bank workflow; it may contribute to lending sales if other parts of the process support conversion. | Define “quickly,” how funds are subject to approval and eligibility, the bank's measurable benefit, and a baseline. |
+| Core offering | The proposed concept extracts fields from payslips, ID cards, and other documents, then compares them with core banking system information. | OCR-assisted extraction plus authorized, rules-based comparison and exception handling could support document review. | Supported documents and fields; trusted comparison data; integration authorization; false matches and mismatches; human review; security and privacy controls; whether comparison can establish authenticity. |
+| Channels | The proposed channel is a tablet app used by branch staff. Customers apply through staff, not directly from their own devices. | Bank-managed tablets and a branch workflow could be a delivery and adoption channel. | Procurement and ownership, tablet management, deployment, accessibility, integration, staff adoption, and whether any assisted digital alternatives are needed. |
+| Revenue model | No payer or pricing decision is stated. | If a separate provider sells the solution to banks, subscription/licensing per bank, branch, or staff seat, usage-based pricing per application/document, or a hybrid implementation fee plus recurring/usage charges could be tested. If built and operated internally, it may be a cost center rather than a separate revenue stream. Interest and fees from lending are bank lending income, not automatically revenue for the OCR solution. | Who owns and pays for the solution; internal build or external product; procurement unit; willingness to pay; pricing basis; and measurable value threshold. These are options, not a recommendation. |
+| Costs | No cost or cost owner information is stated. | Cost categories to estimate include tablets and device management; OCR/document processing and secure storage; core-system integration and maintenance; privacy, security, and compliance; platform operations and support; staff training; and manual exception review. | Actual volumes, rates, service levels, implementation effort, cost ownership, support model, and ongoing operating costs. No amounts are known. |
+| Success metrics | The user wants more lending sales and greater customer awareness of an easier, shorter application process. | Measure application handling time, completion and abandonment, lending conversion/sales, customer awareness/ease, extraction corrections, and exception rates. Pair speed and sales measures with quality and approval outcomes. | Definitions, baseline, target, data source, time window, attribution, and whether faster processing improves outcomes without reducing accuracy or appropriate review. |
+| Unique advantage | The user proposes that OCR could remove human field checking and comparison. | A staff-centered branch tablet flow combined with field extraction and comparison may be a differentiator if it demonstrably fits the bank's workflow better than alternatives. | No competitive or preference evidence supports a unique advantage. Validate accuracy, legitimate exception handling, human oversight, alternatives, and defensibility; OCR or data matching alone does not prove document authenticity. |
 
 ## Recommendation and Alternatives
 
 * Recommendation or decision state: No business-model direction is selected. The evidence supports keeping the canvas as a hypothesis-led discovery draft only.
-* Rationale: The only reviewed evidence is session metadata (C1); it does not support choosing a segment, proposition, offering, channel, revenue model, cost estimate, success target, or differentiator.
-* What could change this result: An approved, non-sensitive summary of customer evidence, workflow context, and any existing product or market research.
+* Rationale: C1 is session metadata, and C2 is user-provided but unvalidated workflow input; neither supports choosing a business-model direction or validating performance, commercial, or competitive claims.
+* What could change this result: An approved, non-sensitive summary with observed workflow details, representative staff or applicant feedback, baseline measures, and existing product or market research.
 
 | Option | Benefits | Costs and risks | Evidence | Disposition |
 |---|---|---|---|---|
-| Investigate an OCR-led document extraction concept | Stays close to the session topic. | Assumes OCR addresses the underlying problem; the customer and outcome are unknown. | C1 | Viable hypothesis; unvalidated |
-| Investigate a broader document workflow need, including non-OCR alternatives | Tests whether the need is collection, verification, review, or workflow rather than OCR itself. | Broader discovery is needed before defining an offering. | C1 | Viable alternative; unvalidated |
-| Defer business-model conclusions until approved customer evidence is available | Avoids presenting assumptions as validated conclusions. | Leaves the market and product questions open. | C1 | Current research disposition; no product decision implied |
+| Investigate OCR extraction with core-system comparison | Directly tests the user's proposed workflow. | OCR and a data comparison do not by themselves establish document authenticity; matching, exceptions, and review need definition. | C2 | Viable hypothesis; unvalidated |
+| Investigate a broader document workflow need, including non-OCR alternatives | Tests whether collection, verification, review, or workflow is more important than OCR. | Broader discovery is needed before defining an offering. | C1, C2 | Viable alternative; unvalidated |
+| Defer business-model conclusions until the reported workflow and outcomes are validated | Avoids presenting the user's input or assumptions as proven results. | Leaves commercial and product questions open. | C1, C2 | Current research disposition; no product decision implied |
 
 ## Scope and Questions
 
@@ -66,26 +66,28 @@ The reviewed session context documents the topic but no customer research, produ
 * Audience and use: Human reviewer; a starting point for validating the business-model assumptions.
 * In scope: Session context and non-sensitive summaries already available outside the workshop evidence directory; the nine requested canvas elements.
 * Out of scope: Reading any file under `.copilot-tracking/research/workshop-input/`; copying or reproducing sensitive evidence; external research; drafting requirements; creating backlog items; recommending implementation.
-* Decision and evidence criteria: Treat only directly recorded session metadata as fact. Label every inference as a hypothesis and identify missing evidence explicitly.
+* Decision and evidence criteria: Treat session metadata as recorded context and canvas details from the latest user message as user-provided input. Do not present either as independently validated customer evidence; label inferences as hypotheses and identify missing evidence.
 * Requested output: Human-review draft lean canvas at `.copilot-tracking/research/workshop-input/leancanvas.md`.
 
 | ID | Question | Source | Status |
 |---|---|---|---|
-| Q1 | What customer problem related to lending documents is evidenced? | Session context | Answered only to the extent that the topic is OCR lending documents; customer problem is unknown. |
-| Q2 | Which customer segments are evidenced? | Session context | Unknown; no segment is recorded. |
-| Q3 | What value proposition is evidenced? | Session context | Unknown; no value proposition is recorded. |
-| Q4 | What core offering is evidenced? | Session context | OCR appears in the topic only; no offering is recorded. |
-| Q5 | Which channels are evidenced? | Session context | Unknown; none are recorded. |
-| Q6 | What revenue model is evidenced? | Session context | Unknown; none is recorded. |
-| Q7 | What costs are evidenced? | Session context | Unknown; no cost evidence is recorded. |
-| Q8 | Which success metrics are evidenced? | Session context | Unknown; no metrics or targets are recorded. |
-| Q9 | What unique advantage is evidenced? | Session context | Unknown; no differentiator or competitive evidence is recorded. |
+| Q1 | What customer problem related to lending documents is evidenced? | Session context and user input | User reports time-consuming branch review of hard-copy documents; frequency, severity, and impact are unvalidated. |
+| Q2 | Which customer segments are evidenced? | Session context and user input | User identifies branch staff as intended users and end customers as beneficiaries; customers apply through branch staff, while buyer and scope remain unknown. |
+| Q3 | What value proposition is evidenced? | User input | Faster completion, increased lending sales, and customer awareness of an easier process are stated goals; outcomes and baselines are unknown. |
+| Q4 | What core offering is evidenced? | Session context and user input | User proposes OCR extraction and comparison with core banking information; feasibility and authenticity checks are unvalidated. |
+| Q5 | Which channels are evidenced? | User input | User proposes a staff-only tablet app at a branch; deployment and adoption are unknown. |
+| Q6 | What revenue model is evidenced? | User input and exploratory analysis | No revenue model is evidenced. Bank-internal cost-center and provider pricing approaches are hypotheses, not decisions. |
+| Q7 | What costs are evidenced? | User input and exploratory analysis | No amounts or cost evidence are available; candidate cost categories are listed as hypotheses. |
+| Q8 | Which success metrics are evidenced? | User input and exploratory analysis | Increased lending sales and customer awareness/ease are goals; candidate measures, baselines, targets, and attribution remain to be defined. |
+| Q9 | What unique advantage is evidenced? | User input | User suggests removing manual checks, but no competitive evidence supports this as unique or validates eliminating human review. |
 
 ## Decisions and Feedback
 
 | Group | Decision or feedback item | Status | Owner | Rationale or input needed | Evidence | Impact of answer |
 |---|---|---|---|---|---|---|
-| D1 | Validate the customer problem, segment, and desired outcome before treating the canvas as a business case. | Deferred for human review | Human reviewer | No approved customer or market evidence was available in the permitted sources. | C1 | Determines whether the OCR framing and the candidate hypotheses should be retained, changed, or removed. |
+| D1 | Validate the reported branch workflow, affected users, and desired outcomes before treating the canvas as a business case. | Deferred for human review | Human reviewer | The user supplied a specific problem and concept, but no workflow observation, representative feedback, or outcome measures were reviewed. | C2 | Determines whether the OCR framing and the candidate hypotheses should be retained, changed, or removed. |
+| D2 | Decide whether the solution is an internal bank capability or a separately sold provider product before selecting a revenue model. | Deferred; no unsupported choice made | Human reviewer | Revenue options depend on ownership and payer. Internal cost-center funding differs from external licensing or usage pricing. | C3 | Determines whether a revenue stream exists for this solution and which pricing hypothesis is relevant. |
+| D3 | Define appropriate human review and exception handling; do not treat removing all manual checks as an established requirement. | Deferred for evidence and human review | Human reviewer | Accuracy, document authenticity, and exception-handling evidence is unavailable. | C2, C3 | Affects the proposed offering, risk controls, operating costs, and acceptable success measures. |
 
 No product, market, pricing, or implementation decision is made by this draft.
 
@@ -93,9 +95,10 @@ No product, market, pricing, or implementation decision is made by this draft.
 
 | Priority | Type | Risk, question, or research item | Impact | Smallest action or evidence needed | Owner |
 |---|---|---|---|---|---|
-| High | Evidence gap | The actual customer problem and affected user are unknown. | The canvas could frame the wrong problem or audience. | Provide or approve a non-sensitive summary of customer/workflow evidence, outside the excluded evidence directory. | Human reviewer |
-| High | Evidence gap | It is unknown whether OCR is required or whether another workflow capability is more important. | The proposed core offering could be misframed. | Share approved evidence about current document handling, pain points, and alternatives. | Human reviewer |
-| Medium | Evidence gap | Channels, revenue, costs, metrics, and unique advantage have no supporting evidence. | Commercial feasibility and differentiation cannot be assessed. | Provide existing non-sensitive business, operational, and market research, if available. | Human reviewer |
+| High | Evidence gap | The reported time burden, affected staff, frequency, and impact have not been independently validated. | The problem and target segment may be overstated or incorrectly scoped. | Provide an approved, non-sensitive workflow summary with representative roles and baseline observations, outside the excluded evidence directory. | Human reviewer |
+| High | Evidence gap | OCR extraction and comparison with core banking data have not been shown to verify document legitimacy. | The concept may produce false matches, miss exceptions, or be mistaken for proof of authenticity. | Define trusted data sources, match rules, exception handling, and human review; validate with approved evidence. | Human reviewer |
+| High | Safety and evidence gap | The aspiration to eliminate human checks is unsupported; OCR and field comparison do not establish authenticity or resolve all exceptions. | Over-reliance on automated results could leave errors or suspicious documents undetected. | Establish accuracy evidence, exception criteria, escalation paths, and when human review is required before considering automation levels. | Human reviewer |
+| Medium | Evidence gap | Channel details, revenue ownership, cost amounts, metric baselines, and unique advantage have no supporting evidence. | Commercial feasibility and differentiation cannot be assessed. | Clarify internal versus provider ownership, then gather approved non-sensitive operational, financial, and market evidence. | Human reviewer |
 
 ## Planning Readiness and Next Step
 
@@ -103,13 +106,13 @@ No product, market, pricing, or implementation decision is made by this draft.
 |---|---|
 | Research disposition | executed — bounded synthesis of the supplied session context and available non-sensitive conversation summary |
 | Decision participation | agent-owned; automatic RPI Agent default. No unsupported business decision was selected. |
-| Planning Readiness | Not ready. The customer problem, segment, offering, and success criteria are unvalidated; C1 is session metadata only. |
-| Research depth and helpers | Wider, Deeper, and Contrarian waves completed in sequence; no helper used. All work stayed within the evidence boundary. |
-| Blockers | Approved customer/problem evidence is unavailable under the current boundary. Workshop evidence was not inspected. |
+| Planning Readiness | Not ready. C2 clarifies the user's intended workflow and users, but the problem, segment, verification approach, and success criteria are not independently validated. |
+| Research depth and helpers | Wider, Deeper, and Contrarian waves completed for the initial context; supplemental three-wave reviews assessed C2 and C3. No helper used. All work stayed within the evidence boundary. |
+| Blockers | Representative workflow evidence, outcome baselines, and financial evidence are unavailable under the current boundary. Workshop evidence was not inspected. |
 | Output mode and planning support | research-only; does not support a planning handoff. |
 | Continuation owner | Automatic RPI Agent |
-| Required gates or confirmations | Human review of the draft; provide an approved non-sensitive source if validation is wanted. |
-| Next action | Remain stopped at research; do not create requirements or backlog items. Resume only if approved, non-sensitive evidence becomes available. |
+| Required gates or confirmations | Human review of the draft; provide approved non-sensitive workflow observations or customer evidence if validation is wanted. |
+| Next action | Remain stopped at research; do not create requirements or backlog items. Human reviewer should validate workflow and outcome assumptions, choose whether the solution is internal or externally sold, and define the expected oversight model before further planning. |
 | Primary evidence file | `.copilot-tracking/research/workshop-input/leancanvas.md`; requested output path. Session date: 2026-11-30, supplied in the session context. |
 
 ## Research Record
@@ -184,9 +187,80 @@ No product, market, pricing, or implementation decision is made by this draft.
 | Candidate segments, value, offering, channels, monetization, costs, metrics, and advantage. | C1 | Deferred | No approved evidence supports validating these entries. | Labeled as hypotheses or unknowns for human follow-up. |
 | A broader workflow or non-OCR need could be more relevant. | C1 | Retained as unresolved possibility | The evidence does not establish OCR as necessary. | Included as an alternative, not a recommendation. |
 
-* Another complete three-wave cycle needed: Yes, if approved non-sensitive customer/workflow evidence is provided; otherwise no in-scope source is available to change the result.
+* Another complete three-wave cycle needed: Yes, if approved non-sensitive customer/workflow evidence is provided; otherwise no in-scope source is available to validate the result.
 * Trigger or stop basis: The material business-model claims remain unsupported, and the user excluded the only named evidence location from inspection. Re-entry requires a non-sensitive approved summary or another authorized source.
 * Readiness or revalidation effect: Planning remains not ready; no product or market direction selected.
+
+#### Supplemental Cycle 2: User-provided workflow details
+
+* Active posture, controls, and limits: Focused; evaluate only the user's updated input against the existing session context. Do not inspect workshop evidence or conduct external research.
+
+##### Wave 1: Wider
+
+* Focus and questions: Map the user's description to the problem, intended users, beneficiaries, outcome, and proposed workflow.
+* Evidence: C2 states that branch staff spend too much time reading hard-copy lending documents; identifies staff helping applicants as intended users; describes faster completion and bank value as desired outcomes; and proposes extracting fields from payslips, ID cards, and other documents for comparison with core banking information.
+* Reflection: These are specific user-provided statements, but no independent or representative evidence confirms their prevalence or results.
+
+##### Wave 2: Deeper
+
+* Focus and questions: Identify what must be defined to assess the proposed document extraction and comparison workflow.
+* Evidence: C2 names document categories and core-system comparison, but does not specify fields, trusted records, match criteria, integration authorization, exception handling, or a method to establish authenticity.
+* Reflection: Processing speed and extraction accuracy can be candidate measures, but need operational definitions, baselines, and targets. A comparison match alone should not be described as proof that a document is legitimate.
+
+##### Wave 3: Contrarian
+
+* Focus and questions: Test whether OCR is essential and whether the stated benefits follow from the proposed workflow.
+* Evidence: C1 and C2 do not establish that OCR, rather than workflow redesign or another document-handling capability, is necessary. They also provide no measured evidence that OCR will make lending faster or more accurate, or that faster processing ensures an applicant receives a requested loan amount.
+* Reflection: Retain the OCR-plus-comparison concept as a hypothesis. Keep non-OCR workflow options open and qualify customer outcomes as subject to lending approval and eligibility.
+
+##### Synthesis and Re-entry
+
+| Material or claim | Evidence | Disposition | Rationale | User-facing effect |
+|---|---|---|---|---|
+| Branch staff reportedly spend too much time reading hard-copy lending documents. | C2 | Accepted as user-provided input, not independently validated | The user supplied this description; no representative or measured evidence was reviewed. | Problem entry now reflects the reported workflow and marks validation gaps. |
+| Branch staff are intended users and end customers are beneficiaries. | C2 | Accepted as user-provided input | The user explicitly named these roles; buyer and organizational scope remain unknown. | Segment and value-proposition entries are more specific but remain unvalidated. |
+| OCR extraction plus comparison with core banking information will verify document legitimacy and improve speed and accuracy. | C2 | Deferred as an unvalidated hypothesis | No specifications, results, or validation evidence support the outcome or authenticity claim. | Core offering is recorded as a proposal, with verification and exception-handling unknowns. |
+| An OCR-led concept is the only relevant approach. | C1, C2 | Rejected as a conclusion | The evidence does not rule out broader or non-OCR workflow options. | Alternatives remain open; no product direction selected. |
+
+* Another complete three-wave cycle needed: Yes, if approved evidence about observed workflows, current performance, or document verification is supplied; otherwise no in-scope source can validate the claims.
+* Trigger or stop basis: New user input materially clarified the canvas, but its assertions and expected outcomes remain uncorroborated. Re-entry requires an approved non-sensitive summary or another authorized source.
+* Readiness or revalidation effect: Canvas updated; planning remains not ready.
+
+#### Supplemental Cycle 3: Channel and business-model input
+
+* Active posture, controls, and limits: Focused; assess only the user's latest input and previously recorded context. Do not inspect workshop evidence or conduct external research.
+
+##### Wave 1: Wider
+
+* Focus and questions: Capture the proposed channel, revenue and cost questions, success goals, and differentiation claim.
+* Evidence: C3 specifies a staff-only branch tablet app, with customers applying via staff; asks for revenue and cost help; names increased lending sales and customer awareness/ease as goals; and proposes removing human checking as a differentiator.
+* Reflection: The channel and desired outcomes are now user-specified. No ownership, payer, funding, pricing, cost amounts, metric baselines, or competitive proof were supplied.
+
+##### Wave 2: Deeper
+
+* Focus and questions: Provide bounded, clearly labeled revenue and cost hypotheses and convert stated goals into candidate measures without inventing amounts or targets.
+* Evidence: C3 asks for revenue and cost ideas but provides no economic or procurement evidence. Plausible models to test depend on whether the capability is internally funded or externally sold; likely cost categories include devices, processing, integration, safeguards, operations, training, and exception handling.
+* Reflection: This makes a useful hypothesis menu, not a pricing recommendation or cost estimate. Sales and awareness goals need definitions, baselines, data sources, and attribution; quality and exception measures should accompany speed.
+
+##### Wave 3: Contrarian
+
+* Focus and questions: Challenge the assumption that a tablet channel and eliminating manual checks necessarily produce customer or bank value.
+* Evidence: C1–C3 contain no evidence that a tablet improves adoption, that faster document handling increases loan sales, that OCR eliminates checking safely, or that field comparison proves document authenticity. No competitor or alternative analysis is supported by the permitted sources.
+* Reflection: Keep the tablet workflow as the user's intended channel, not a validated best channel. Preserve appropriate human review and exception handling as unresolved operating requirements; do not claim the proposed approach is unique.
+
+##### Synthesis and Re-entry
+
+| Material or claim | Evidence | Disposition | Rationale | User-facing effect |
+|---|---|---|---|---|
+| The proposed channel is a staff-only tablet app in branches; applicants apply through staff. | C3 | Accepted as user-provided input | The user explicitly specified this channel. | Channel entry reflects the intended channel; adoption and delivery unknowns remain. |
+| Revenue may be internal cost-center funding or provider subscription/licensing, usage-based, or hybrid pricing. | C3 | Retained as exploratory hypotheses | The user asked for ideas but supplied no ownership, buyer, or pricing evidence. | Present options without selecting one; clarify that bank lending income is not automatically OCR-solution revenue. |
+| Tablets, device management, OCR and storage, integration, safeguards, operations, support, training, and exception review may drive costs. | C3 | Retained as candidate cost categories | These are reasonable categories to estimate, but no actual costs or volumes are known. | Include categories without amounts or unsupported cost claims. |
+| Increased lending sales and customer awareness/ease are desired outcomes. | C3 | Accepted as user-stated goals, not proven results | The user named these goals but supplied no measures or baseline. | List possible metrics and explicitly mark definitions and attribution as unknown. |
+| Removing all human checking is a unique advantage. | C3 | Rejected as a validated or safe conclusion | No accuracy, authenticity, exception, or competitive evidence supports this claim. | Record the proposal as an aspiration; require oversight and differentiation validation. |
+
+* Another complete three-wave cycle needed: Yes, if approved evidence on solution ownership, workflow, financial drivers, outcome baselines, or oversight is supplied; otherwise no in-scope source can resolve these questions.
+* Trigger or stop basis: The user added material channel, business-model, goal, and differentiation input. It was integrated, but evidence remains insufficient to validate those claims or choose a business model.
+* Readiness or revalidation effect: Canvas updated with hypotheses and candidate measures; planning remains not ready.
 
 ### Evidence Log
 
@@ -195,6 +269,8 @@ No product, market, pricing, or implementation decision is made by this draft.
 | ID | Claim or finding | Source or location | Retrieved and version | Tool | Confidence | Notes |
 |---|---|---|---|---|---|---|
 | C1 | The session is named `digital-lending`, its topic is OCR lending documents, and its evidence boundary excludes inspecting or reproducing sensitive workshop evidence; production roots were initially unspecified. | `.copilot-tracking/research/2026-11-30/digital-lending-session-context.md` — Session Metadata; Evidence Boundary; Production Output Roots | not applicable | Read | High | The context explicitly says it contains session metadata only; it does not support the canvas's business-model hypotheses. |
+| C2 | The user reports that branch staff spend too much time reading hard-copy lending documents, identifies branch staff assisting applicants as intended users, describes faster loan completion and bank value as goals, and proposes OCR extraction from payslips, ID cards, and other documents with comparison to core banking information. | User message dated 2026-11-30 in this conversation | 2026-11-30 | Conversation | High for accurate attribution; unverified as an operational or customer claim | User-provided description, not independently corroborated. Does not establish OCR accuracy, processing improvement, document authenticity, market demand, or lending outcomes. |
+| C3 | The user specifies a staff-only branch tablet channel, asks for revenue and cost ideas, states lending sales and customer awareness/ease goals, and suggests eliminating manual checks as a differentiator. | Latest user message in this conversation | 2026-11-30 | Conversation | High for accurate attribution; unverified as a business or operational claim | User-provided direction. No cost, payer, pricing, baseline, competitive, or automation-safety evidence was supplied. |
 
 #### Contradictions and Conflicts
 
@@ -203,12 +279,12 @@ No product, market, pricing, or implementation decision is made by this draft.
 ### Artifact Self-Check
 
 * [x] The user-facing sections explain the result, scope, findings, alternatives, decisions, risks, readiness, and next action without requiring the Research Record.
-* [x] Every requested canvas element is included; evidence-backed information is separated from hypotheses and unknowns.
+* [x] Every requested canvas element is included; user-provided input is attributed and separated from hypotheses and unknowns. Revenue and costs are options/categories, not selected or quantified.
 * [x] Findings keep their explanation, evidence state, confidence basis, and limitations together; summaries do not introduce validated claims.
 * [x] Every codebase finding has a `C#` ID and workspace-relative path with a heading; no external findings were asserted.
-* [x] The executed cycle records Wider, Deeper, and Contrarian waves in order, reflections, dispositions, synthesis, and a re-entry decision.
+* [x] All executed cycles record Wider, Deeper, and Contrarian waves in order, reflections, dispositions, synthesis, and a re-entry decision.
 * [x] Method, posture, evidence root, constraints, extensions, participation, prior knowledge, and helper use are recorded with their limits.
-* [x] No business recommendation was selected; the output mode is research-only.
+* [x] No business recommendation was selected; the output mode is research-only. Eliminating human review is explicitly not treated as established or safe.
 * [x] Decision participation and unresolved human-review input are recorded; unsupported choices are not guessed.
 * [x] Research disposition, Planning Readiness, blockers, continuation owner, gates, and next action are recorded.
 * [x] The artifact is marked for human review; workshop evidence remained unread and no secrets were recorded.
