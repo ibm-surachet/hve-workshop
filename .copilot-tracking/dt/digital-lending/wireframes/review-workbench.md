@@ -4,9 +4,16 @@ title: Branch review workbench lo-fi sketch
 description: Synthetic-only staff tablet concept for testing document review
 date: 2026-11-30
 evidence_type: Annotated low-fidelity text wireframe
-source: Existing sketch-structure.md; user-research.md R1-R3 and A2/A3
+source: .copilot-tracking/research/workshop-input/leancanvas.md
 status: assumed
+review_status: Awaiting human review
 ---
+
+## Lean Canvas basis
+
+Primary source: [Digital Lending Lean Canvas](../../../research/workshop-input/leancanvas.md), reviewed 2026-11-30; human review pending. LC-U/LC-C establish intended staff-only tablet scope; LC-O supports intake, extraction, possible comparison and staff correction before submission. LC-G identifies exception and oversight gaps. Trace keys are defined in [user-research.md](../user-research.md#lean-canvas-basis).
+
+The layout, source navigation, per-field reviewed indicator, recovery buttons and summary gate are assumed design responses to these gaps, not canvas-approved features. Fields/documents are placeholders, not an approved specification. No observed behavior or measured benefit supports the sketch yet. Microsoft 365 collaboration is not in its canvas-grounded scope.
 
 ## Concept boundary
 
@@ -62,6 +69,12 @@ Evidence type interaction hypotheses; date 2026-11-30; source S3 unresolved stat
 ## Test prompts
 
 Ask staff to find a synthetic extraction mistake, explain an unavailable comparison, correct a field and return to source, recover from unreadable input, and explain what the final action will do. Observe errors and recovery, not only stated preference. Run keyboard, assistive-technology and zoom/reflow tests on an interactive prototype later; this text sketch cannot establish conformance.
+
+## Companion guidance concept boundary
+
+Evidence type annotation for research; date 2026-11-30; source LC-O/LC-G and the user's Agent Store discovery request; status assumed. The workbench sketch is the core tablet concept; it does not depict or implement a Store agent. If staff demonstrate a procedural-guidance need at review time, test a separate human-invoked guidance interaction and return to field checking. Do not add an always-on assistant, auto-correction or customer-data chat by inference.
+
+The [UX UI Designer experience draft](../../../ux-artifacts/digital-lending/branch-loan-ocr-review/map-journey.md) records the candidate benefit, host/channel assumptions and validation questions. Test a static checklist and existing approved tools as alternatives. A new screenshot or visual mockup is not evidence of public readiness or validated user benefit.
 
 ## Human Review
 

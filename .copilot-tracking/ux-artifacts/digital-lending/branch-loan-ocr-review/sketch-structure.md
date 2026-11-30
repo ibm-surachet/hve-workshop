@@ -1,6 +1,19 @@
 <!-- markdownlint-disable-file -->
+---
+title: Branch personal-loan OCR review structure
+description: Lean Canvas-grounded surface structure with unvalidated interaction hypotheses
+date: 2026-11-30
+source: .copilot-tracking/research/workshop-input/leancanvas.md
+evidence_type: Secondary UX structure synthesis
+status: reported
+review_status: Draft for human review
+---
 
-# UX Artifact: Branch personal-loan OCR review structure
+## Lean Canvas basis
+
+Primary source: [Digital Lending Lean Canvas](../../../research/workshop-input/leancanvas.md), reviewed 2026-11-30. LC-P grounds reported paper-reading/data-entry effort; LC-U/LC-C ground the primary role, pilot and staff-only tablet channel; LC-O grounds document extraction, possible comparison and human review/correction before submission; LC-G keeps exceptions and safeguards unresolved. Trace keys are defined in [user-research.md](../../../dt/digital-lending/user-research.md#lean-canvas-basis).
+
+The structure below interprets that canvas, not earlier prototypes or inferred staff behavior. All detailed controls, processing/review indicators, layout and recovery choices remain assumed. No usability observations or measurable benefit are established. Teams/Outlook/Copilot are outside the canvas-backed surface scope.
 
 ## Artifact Context
 
@@ -8,7 +21,7 @@
 * Subject: Branch personal-loan OCR review wireframe structure
 * Mode: sketch-structure
 * Status: partial
-* Sources: User-provided details in conversation, including pilot scope and staff discovery answers; no workshop evidence or canvas file was read
+* Sources: .copilot-tracking/research/workshop-input/leancanvas.md, Executive Summary, Findings and Risks and Open Questions; no raw workshop evidence was read
 
 ## Observed
 
@@ -16,15 +29,15 @@
 
 ## Reported
 
-* The pilot is for personal loans at one main branch, for up to 20 staff, during 9 a.m.-6 p.m. Staff use tablets for other products, but OCR document scanning and automation are new to them.
-* The current lending process uses paper documents and is reported as 100% human intervention. Staff read documents and enter information into the lending system.
+* The intended pilot is for personal loans at one main branch, for up to 20 staff, during 9 a.m.-6 p.m. The intended staff-only tablet channel is reported in the canvas (LC-U/LC-C); staff's prior tablet use and familiarity with OCR are not established there.
+* Staff reportedly read paper documents and enter information into the lending system (LC-P). The canvas does not quantify the proportion of human intervention.
 * The proposed staff-only tablet workflow accepts documents such as payslips and ID cards, extracts fields, may compare them with core banking information, and presents results for staff review and correction before submission. Customers do not use this app directly.
-* No staff interviews, observation, or usability studies have been conducted, according to the user.
+* The canvas reports that no independent customer research was reviewed; no staff observation or usability evidence supports this structure. This is not a claim that no study exists elsewhere.
 
 ## Assumed
 
 * A staged structure of document intake, extraction progress, staff review/correction, and submission handoff is a useful concept because it follows the reported workflow. Validate the sequence and terminology with branch staff before treating it as a design decision.
-* A processing status and an explicit reviewed state may help staff adapt to OCR-assisted work. These are proposed concepts, not confirmed requirements; validate them with staff.
+* A processing status and an explicit reviewed state may help staff understand OCR-assisted work. These are proposed concepts, not confirmed requirements; staff familiarity is unknown and must not be inferred.
 * Accessibility needs are unknown, not absent. Review the concept with staff and assess accessibility separately before implementation.
 
 ## Unresolved
@@ -35,7 +48,7 @@
 * What OCR progress, confidence, retry, correction, and exception behaviors are needed?
 * What review conditions must be met before submission, and what does the tablet show after handoff?
 * What authentication, privacy, retention, shared-device, and accessibility requirements constrain the screen?
-* What guidance or training will help staff adapt to OCR and automation?
+* What guidance or training, if any, is needed for the reported tablet/extraction concept? Staff familiarity is not established in the canvas.
 
 ## Surface Scope
 
@@ -82,6 +95,8 @@ Order describes the reading and interaction sequence, not pixel placement. The p
 ## Visual Prototype Projection
 
 A local interactive visual draft is available in [prototype.html](./prototype.html). It is a non-authoritative projection for discussion; this structure remains the evidence-labelled source of truth. The prototype uses sample placeholders and does not implement OCR, core-system comparison, document storage, or submission.
+
+A separate canvas-grounded exploration is available in [prototype-ux.html](./prototype-ux.html), with per-field review and recovery hypotheses from the [lo-fi sketch](../../../dt/digital-lending/wireframes/review-workbench.md). Both prototypes are downstream projections; the Lean Canvas governs scope and claims. Exact sample fields, gates and controls remain assumptions pending human review.
 
 ## Human Review
 

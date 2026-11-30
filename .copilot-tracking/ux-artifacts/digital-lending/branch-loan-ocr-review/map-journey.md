@@ -1,194 +1,200 @@
 <!-- markdownlint-disable-file -->
 ---
 title: Branch personal-loan experience draft
-description: Evidence-labelled journey with Microsoft 365 workflow hypotheses and validation research
+description: Canvas-grounded current journey, future experience and one conditional guidance-agent candidate
+evidence_type: Secondary document synthesis; reported workflow and unvalidated concepts
 date: 2026-11-30
-evidence_type: Secondary journey synthesis and experience outline
-source: Digital lending session context, SME lean canvas and related UX summaries
-status: reported
-review_status: Draft for human review
+source: .copilot-tracking/research/workshop-input/leancanvas.md
+status: partial
+review_status: Human review awaiting
 ---
+
+# UX Artifact: Branch personal-loan document review
 
 ## Artifact Context
 
 * Project: digital-lending
-* Subject: Branch personal-loan document review
+* Subject: branch-loan-ocr-review
 * Mode: map-journey
-* Status: partial
-* Evidence status: reported; no direct user observations
-* Sources: S1-S5 and M1-M2 below; latest user request dated 2026-11-30 authorizes the Microsoft 365 benefit hypotheses and validation research
-* Change review: Microsoft 365 opportunities and benefit-validation research added 2026-11-30; pending human review, not approved integration scope
-
-## Session and Evidence Boundary
-
-The only session-context artifact found under .copilot-tracking/ is the digital-lending session dated 2026-11-30 (S1). Its use case is OCR-assisted lending-document handling. The related SME summary (S2) identifies a personal-loan pilot at one main branch, up to 20 staff, 09:00-18:00, using a staff-only tablet. These are reported intentions, not completed deployment or study participation.
-
-Only existing non-sensitive summaries were used. No raw workshop evidence, customer documents, regulated data or approved-system records were inspected or copied. Raw evidence must remain in its approved access-controlled source; its reference and custodian are not supplied. The session's earlier output restrictions describe that prior request; the current user request explicitly authorizes this draft under .copilot-tracking/ux-artifacts/.
-
-Source register, reviewed 2026-11-30:
-
-* S1: .copilot-tracking/research/2026-11-30/digital-lending-session-context.md, Session Metadata and Evidence Boundary; session metadata, not user observation
-* S2: .copilot-tracking/research/workshop-input/leancanvas.md, Executive Summary, Findings and Recommendation and Alternatives; secondary stakeholder reports and unvalidated hypotheses, not raw workshop evidence
-* S3: .copilot-tracking/ux-artifacts/digital-lending/branch-loan-ocr-review/sketch-structure.md, Reported and Unresolved; partial structure based on prior user statements
-* S4: .copilot-tracking/dt/digital-lending/user-research.md, source register, R1-R3, A1-A4 and Q1-Q10; research synthesis and proposed study, not completed research
-* S5: .copilot-tracking/dt/digital-lending/journey-notes.md, Future journey and Recovery and return paths; assumed concept, not independent evidence
-
-S2-S5 share source lineage; their repetition does not strengthen the underlying evidence.
-
-Microsoft capability references, retrieved 2026-11-30; original summaries only:
-
-* M1: [Application card: Microsoft Copilot (for organizations)](https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card), Key features or capabilities, Limitations and human oversight guidance. Documents Teams conversation recaps/key actions and Outlook thread summaries/email drafting; also explains that generated output can be inaccurate or incomplete. This is product documentation, not evidence of staff adoption or benefit.
-* M2: [Integrate web apps](https://learn.microsoft.com/microsoftteams/platform/samples/integrate-web-apps-overview), Prerequisites and Create deep link. Documents Teams web-app integration and navigation to app/tab content, with authentication and entry-point considerations. Does not establish compatibility with this tablet concept or access to core banking.
+* Status: partial; conditional human-review draft, not validated design
+* Primary source: S1 Lean Canvas; S2 supplies session metadata only. Existing structure S3 is downstream interpretation, not independent research.
+* Scope: one user role and one core job; current journey, future outline and one research-only Agent Store candidate. No deployment selected or publication requested.
+* Assessment date: 2026-11-30. Source/capability desk review completed, AI-assisted, as document assessment only. End-user validation and human review remain pending.
 
 ## Observed
 
-None. Reading a source artifact is not observation of branch work.
+* O1 — Observed document state: S1 records stakeholder-reported workflow and proposed scope, with missing baselines and unvalidated benefits. This is not observed end-user behavior.
+* O2 — Observed document state: S2 records the digital-lending session, OCR lending-document topic and date; it supplies no behavioral research.
+
+No staff behavior, usability results or measured operational outcomes were observed.
 
 ## Reported
 
-Staff assisting personal-loan applicants read paper lending documents and enter information into a system. The source describes this as time-consuming but gives no measured baseline. The tablet/OCR flow and staff correction gate are future intent, not observed current practice.
+* R1 — Staff assisting personal-loan applicants reportedly read paper documents and manually enter information into a system; the combined work is described as time-consuming. Source: S1 LC-P.
+* R2 — Intended pilot: one main branch, up to 20 staff, 09:00–18:00, using a staff-only tablet; applicants work through staff. This is intended scope, not deployment evidence. Source: S1 LC-U/LC-C.
+* R3 — Intended offering: upload documents, extract fields, possibly compare with authorized core information, then have staff review/correct before submission. Source: S1 LC-O/LC-G D3.
+* R4 — Faster completion, extraction accuracy/speed, staff feedback, lending sales and applicant awareness/ease are desired outcomes or proposed measures, not demonstrated benefits. Source: S1 LC-V/LC-M.
 
 ## Assumed
 
-J1 is preparing accurate, reviewable application information for submission. This synthesis needs end-user validation; no emotional state or magnitude of improvement is inferred.
-
-The intended experience below assumes assisted extraction and source-linked review will help J1. Tablet suitability, comparison access, recovery controls and benefit over a non-AI alternative remain unvalidated (S4 A1-A4; S5).
-
-Any benefit from Microsoft 365 Copilot, Teams or Outlook remains assumed. No source establishes that the target staff use these products for this job, need chat/email handoffs, have the required licenses or can process lending information there. Documented capabilities are not validated end-user benefits.
+* A1 — One core job: prepare accurate, reviewable personal-loan application information for submission. This synthesizes R1/R3; staff walkthroughs must confirm wording and boundaries.
+* A2 — Extraction support, source-linked review and a pause/recovery path might reduce avoidable handling effort while retaining staff control. Plausible from R1/R3, but compare against current work and a static checklist before selecting controls.
+* A3 — Staff might sometimes need procedural retrieval during review/correction, and a human-invoked guidance assistant might help. LC-O/LC-G make this worth investigating; neither establishes a guidance pain or a need for an agent. Validate relevance and incremental value against reuse alternatives.
+* A4 — Teams might be a suitable optional entry point only if staff already use it for this job and the exact client/tenant supports the chosen route. S1 establishes a tablet channel, not Teams use. Verify actual workflow, permissions, licensing and setup effort first.
 
 ## Unresolved
 
-Collection, completeness checks, verification, current correction practices, submission and post-submission steps are not sufficiently described. See Q1-Q8 in .copilot-tracking/dt/digital-lending/user-research.md. No standard lifecycle stages have been invented to close these gaps.
+* Q1 — Current sequence beyond reading/entry, frequency, bottlenecks, corrections, exceptions and baseline effort are unknown. Proposed owners: UX researcher and branch operations; resolve through approved workflow evaluation.
+* Q2 — Staff task/technical skills, tablet familiarity, language and accessibility context are **Unknown**, not absent. **Research gap:** no inclusive recruitment, co-design, accommodations or represented access needs are supplied. Agree participant accommodations and test actual task access with staff; technical assessment belongs to `accessibility`. Do not infer any affected cohort.
+* Q3 — Required review steps, supported fields/documents, escalation authority, comparison authorization and submission mechanics are unknown. Proposed owner: lending operations with data/security owners; approve workflow and trusted sources before implementation.
+* Q4 — Whether procedural help is needed, whether existing Copilot or an approved agent already suffices, and whether Teams is already used are open questions. Proposed owners: staff/operations and Microsoft 365 administrator; relevance and reuse evaluation precede tool selection.
+* Q5 — No approved procedural corpus, tenant access, licenses, permission design or confirmed client compatibility are supplied. Proposed owners: knowledge owner, administrator, privacy/security and accessibility reviewers; obtain approvals before any tenant trial. Bank-private knowledge is not a public asset.
+* Q6 — Product ownership, buyer/commercial model, support, acceptance thresholds, distribution eligibility and human approval remain open. Proposed owners must be assigned by the sponsor; no pricing or commercial offer is selected here.
 
-Microsoft 365-specific questions: Which collaboration tools are already approved and used? Do communication or navigation problems materially affect J1? Which clients, licenses and tenant controls apply? Are non-sensitive process communications permitted? Who owns authentication, access and record retention? These must be resolved before any live integration test.
+Evidence inventory: **2 observed document-state entries, 4 reported entries, 4 assumptions and 6 open-question groups** above. These count synthesis entries, not independent participants or corroborating sources. **0 observed staff behaviors, 0 study participants, 0 baseline measurements and 0 supplied human sign-offs.** Repeated claims below are not additional evidence.
+
+## Source Register and Canvas Trace
+
+* S1 — [Digital Lending Lean Canvas](../../../research/workshop-input/leancanvas.md), primary safe summary, reviewed 2026-11-30. Stakeholder reports and hypotheses; not raw workshop research.
+* S2 — [Digital Lending Session Context](../../../research/2026-11-30/digital-lending-session-context.md), metadata and evidence boundary, reviewed 2026-11-30.
+* S3 — [Existing sketch structure](./sketch-structure.md), read for continuity only. Shares S1 lineage; its controls and projections do not validate needs. This pass does not update it or any prototype/Design Thinking file.
+
+| Trace key | Location in S1 | Use and limit |
+|---|---|---|
+| LC-P | Findings → Problem | Reported reading/manual-entry burden; no measured severity |
+| LC-U | Target customer segments; Executive Summary | Intended staff role and pilot, not a research sample |
+| LC-V | Value proposition | Goals, not proven benefit or lending outcome |
+| LC-O | Core offering | Proposed extraction, possible comparison and human correction/review |
+| LC-C | Channels | Staff tablet intent; no Teams or Outlook adoption evidence |
+| LC-M | Success metrics | Desired measures; baseline, targets and attribution unknown |
+| LC-G | Risks and Open Questions; Decisions D3; Recommendation and Alternatives | Oversight, exceptions and alternatives unresolved; automation is not proof of authenticity |
+
+Only the named safe summaries and existing UX assets were read; no other raw workshop-input files or customer records were inspected. No research, tenant access, package creation or external write occurred. Official documentation below is parent-supplied evidence, not independently refetched in this pass.
 
 ## Scenario
 
-* Users: One primary role, branch staff assisting a personal-loan applicant; precise role title unknown
-* Starting context: Staff have paper lending documents to process; earlier collection sequence unresolved
-* Intended outcome: Information ready to proceed toward application submission; final approval is outside this job
+* User: branch staff member assisting a personal-loan applicant; precise role title unknown (R2).
+* Core job: prepare accurate, reviewable application information for submission (A1).
+* Starting context: paper lending documents are available to staff; collection and completeness checks are unknown (R1/Q1).
+* Boundary: document preparation/review, not credit approval, authenticity certification or guaranteed funding.
 
 ## Journey Stages
 
 | Stage | User actions | Thoughts or questions | Pain points | Opportunities | Basis and source |
 |---|---|---|---|---|---|
-| C1: Read supplied documents | Read hard-copy lending information | Unknown; no direct staff account | Reading is reported as time-consuming; frequency and severity unknown | Investigate what makes information hard to locate or verify | Reported: SME lean canvas, Problem/C2; existing sketch, Reported |
-| C2: Enter information | Key document information into a system after reading | Unknown | Entry is part of reported effort; separate error/rework burden unmeasured | Investigate repeated entry and validation work before selecting automation | Reported: SME lean canvas, Problem; existing sketch, Reported |
+| C1: Read paper documents | Read supplied hard-copy lending information | Unknown; no direct staff account | Reading contributes to reported time burden; severity unknown | Investigate locating and checking needed information | Reported R1; S1 LC-P |
+| C2: Enter information | Key document information into a system after reading | Unknown | Manual entry contributes to reported effort; its separate burden is unmeasured | Investigate entry work and alternatives before automation | Reported R1; S1 LC-P |
 
-The source supports reading followed by entry, but not every intermediate action or the full end-to-end journey. Current submission mechanics and staff emotions remain unknown. The opportunity column contains investigation directions, not proven solutions.
+This is a simple, partial current journey: only reading followed by entry is supported. Do not insert proposed OCR, agent use, review gates or submission screens into current practice. Emotions, workarounds and later steps remain unknown.
 
-## Key Pain Points
+## Pain Points and Cross-Journey Findings
 
-* P1, reported: Reading hard-copy lending documents takes too much time according to the stakeholder account (S2 Problem/C2; S4 R1). No observed duration, frequency or severity is available.
-* P2, reported: Staff manually key document information into the system (S2 Problem; S3 Reported). Whether entry is the main bottleneck, and its independent time burden, remain open questions.
-* P3, assumed: Repeated entry may create correction or rework effort (S2 Problem, candidate hypothesis). No error-rate or rework observations support treating this as a finding.
-* P4, open question: Missing or unreadable information, conflicting records and processing interruptions may require recovery, but current staff difficulties and workarounds are not documented (S3 Unresolved; S4 Q3-Q5). These are research gaps, not observed pain points.
+* **Reported:** paper reading/manual entry takes too much time (R1/LC-P); neither stage is established as the dominant bottleneck.
+* **Assumed:** errors, repeated entry or rework might add effort (A2; LC-P hypothesis), but no rates or direct accounts substantiate them.
+* **Open question:** difficulty finding procedural guidance is not a reported pain (A3/Q4). Product capability cannot establish demand.
+* Source agreement across downstream assets is shared lineage, not independent triangulation. No current-user thoughts or satisfaction claims are inferred.
 
-## Intended Experience Outline
+## Future Solution and Experience Outline
 
-This is the reported concept plus explicitly assumed design scaffolding, not the current journey. Scope is staff preparation and review, not underwriting, loan approval or a guarantee of funding. Detailed concept decisions remain in S5.
+Conditional concept, separate from the current journey; no implementation or selected deployment is implied.
 
-1. Provide documents: Staff add personal-loan documents to the tablet. Reported intent: S2 Core offering and Channels; S3 Reported. Exact intake, document set and session controls are open questions.
-2. Inspect proposed information: Present extracted fields and, only if authorized and available, comparison information. Reported intent: S2 Core offering; S3 Reported. Source-linked field navigation is assumed (S4 A3; S5 F3). Comparison is not proof of authenticity or eligibility.
-3. Review and correct: Staff check the proposed information and correct errors before submission. Reported boundary: S2 Executive Summary; S3 Reported. How review completion and escalation work remains unresolved.
-4. Resolve or pause: Explain missing/unreadable fields or unavailable comparison and offer an approved recovery or manual path. Assumed design proposal: S5 Recovery and return paths; the actual process and owner need confirmation.
-5. Confirm and hand off: Let staff inspect a summary and explicitly confirm the authorized submission step. Assumed interaction: S5 F6; staff review before submission is reported. Receipt, pending outcomes, duplicate prevention and authority remain open questions (S4 Q5).
+| Step | Staff experience and system intent | Basis and open boundary |
+|---|---|---|
+| F1: Provide documents | Staff supplies documents through the intended tablet workflow | Reported R2/R3, LC-C/LC-O; intake controls and document set open |
+| F2: Inspect proposed information | Staff views extracted fields and comparison information only if authorized and available | Reported R3, LC-O; OCR and remote bank integration are not implemented or guaranteed; source-linked navigation assumed A2 |
+| F3: Review and correct | Staff checks/corrects information before submission | Reported R3, LC-O/LC-G D3; exact review criteria open Q3 |
+| F4: Resolve or pause | Use an approved manual/escalation path if information or guidance is missing, stale or conflicting | Assumed A2; recovery ownership and mechanics open Q3. The candidate below is optional research beside this step, not a dependency |
+| F5: Hand off reviewed information | Continue to the authorized submission process after human review | Reported review boundary R3; final confirmation, submission response and duplicate prevention are undecided |
 
-Expected benefit is a hypothesis: less avoidable document-handling effort while preserving staff control. It must be tested against current work and a non-AI alternative; no speed, accuracy or sales improvement is established.
+Proposed benefit is less avoidable handling effort with retained staff control, not guaranteed time savings, ROI, sales uplift, credit approval or document authenticity. LC-V/LC-M supply goals, not outcome evidence.
 
-## Potential Microsoft 365 Workflow Fits
+## One Conditional Microsoft 365 Copilot Agent Store Candidate
 
-Evidence type opportunity hypotheses; date 2026-11-30; status assumed unless explicitly identified as reported or documented. No option is selected for implementation. The current evidence supports investigating document-reading and entry effort (P1/P2), not asserting a communication bottleneck. The ideas below concern adjacent coordination only; they do not directly establish a solution to P1/P2 or replace OCR field review.
+**Working identity: Branch Review Guidance Assistant.** Positioning: human-invoked procedural guidance for staff preparing personal-loan documents, using only approved, non-customer procedural knowledge. It is a candidate for evaluation, **not a validated need, eligible listing, existing Store agent or selected deployment** (A3; LC-O/LC-G).
 
-### B1: Catch up on an internal exception discussion in Teams
+* Proposed end-user benefit: help a staff member locate the applicable review/correction step, inspect its approved source and recognize when to escalate, without replacing their review. Whether this is useful or improves effort is untested.
+* Proposed interaction: staff asks a generic process question without applicant details; assistant offers bounded guidance with a source reference, indicates unavailable/uncertain guidance and directs staff to the approved human escalation path. Staff verifies the source and returns to the controlled review workflow. Source freshness, citation behavior and escalation wording require evaluation.
+* Knowledge/data boundary: no customer documents, identifiers, extracted values, case status or lending records in prompts, knowledge, logs, screenshots or evaluation outputs. No mailbox access, automatic messages, actions on applications, OCR service, underwriting, core lookup or bank-record updates. Do not widen permissions to manufacture eligibility.
+* **Teams fit, conditional:** consider an optional Teams conversational entry only if actual existing staff workflow supports it and the precise host/client/agent route passes administrator checks (A4/Q4/Q5; M1/M6). Otherwise stop the Teams premise; keep the tablet workflow and approved checklist available. No Outlook integration is proposed.
+* Declarative-agent configuration may be worth investigating for a bounded purpose and curated knowledge (M1), but reuse first. Documentation does not establish bank tenant availability or exact distribution eligibility. In particular, verify knowledge-only/line-of-business restrictions for the exact public route before any packaging commitment (M5).
 
-* Supported: Unreadable/missing information and exception routing are unresolved design needs (S3 Unresolved; S4 Q4), not observed collaboration pain. M1 documents that Copilot in Teams can recap conversations and organize key actions.
-* Conditional workflow fit: If staff already discuss permitted process questions with supervisors in Teams, a returning staff member could request a recap, verify it against the original discussion, confirm ownership with the supervisor, and return to the controlled review app. This would sit beside intended step 4, Resolve or pause, not add a new current-journey stage.
-* Potential benefit, assumed: Less effort reconstructing a discussion or identifying the next human action. Handoff frequency, missed actions and current catch-up effort are unknown; no saving is claimed.
-* Boundaries: Start research with synthetic, non-sensitive discussions only. A recap is not an authoritative case status or approval. Keep customer documents/values out of prompts and chats; no auto-assignment, loan decision or core-record update. Keep an ordinary thread/manual summary as an alternative.
+### Reuse and non-agent alternatives
 
-### B2: Return from Teams to the controlled review workbench
+| Alternative | Evaluation question | Decision boundary |
+|---|---|---|
+| Existing native Microsoft 365 Copilot | Can available, approved capabilities already support the same source-backed procedural task? | Do not assume access to bank knowledge or licensing; prefer reuse if equivalent |
+| An already approved agent | Does the tenant already have a maintained agent with the right scope, sources and permissions? | No agent inventory supplied; reuse only after owner/admin review |
+| Static approved checklist | Can staff find the required step and escalation path as reliably with less setup and verification? | Prefer the simpler route if it meets the job |
+| This one guidance candidate | Does constrained conversation add relevant, source-correct help beyond those comparators? | Retain only if evidence supports differentiated task value; otherwise revise or stop |
 
-* Supported: A staff tablet workbench is the reported concept (S2/S3). M2 documents Teams app/tab integration and deep-link navigation in general, not an implemented workbench connection.
-* Conditional workflow fit: If Teams is an existing work surface, test a clearly labelled entry point to the approved review app after a process discussion. Staff authenticate in the destination, locate their permitted work and continue field review there. Hosting in a tab versus opening an approved app/browser remains a technical and user-research question.
-* Potential benefit, assumed: Less navigation or duplicate copying between collaboration and review. No evidence currently shows such switching or copying occurs; app integration could instead add friction on the tablet.
-* Boundaries: This is a non-AI integration option and does not require Copilot as a concept. A link grants no authorization. Do not expose case identifiers, extracted values or customer details in link text, URLs or previews. Client compatibility, session isolation, authentication and return navigation need verification; keep the standalone app as the comparison path.
+Recommendation: **research-first internal evaluation**, initially with synthetic tasks and an approved procedural excerpt or inert mock, not customer data. Such an evaluation does not imply a tenant installation, internal release or public eligibility.
 
-### B3: Prepare an internal follow-up message in Outlook
+## Validation Priorities and Proposed Evaluation
 
-* Supported: Staff review/correction before submission is reported (S2/S3). An email handoff is not evidenced. M1 documents Outlook thread summarization and draft-writing assistance.
-* Conditional workflow fit: If staff already use approved internal email to resolve procedural questions, they could review a thread summary, draft a non-sensitive follow-up asking for the missing instruction, verify source facts and recipients, then choose whether to send. This would support intended step 4 only when email is genuinely part of that workflow.
-* Potential benefit, assumed: Less effort preparing or reconstructing internal process correspondence, while keeping the staff member in their established inbox. Neither email volume nor composition effort is known, and correction/review time could outweigh any benefit.
-* Boundaries: No automatic send, fabricated commitment, customer outreach or promise of eligibility/funding. Use synthetic internal correspondence during research. Customer-facing email would require separate evidence and approval; a reusable approved template without Copilot is a viable comparison.
+No interviews, recruitment or tests were conducted by this pass. The following is a future protocol, not results.
 
-### Availability and data gates
+* Proposed users: 4–6 branch staff performing the one core job, with varied task experience; formative, not representative. Staff skill/access needs are unknown (Q2); agree accommodations before sessions. Operations and Microsoft 365 administrator/accessibility/privacy reviewers are stakeholders, not substitutes for staff evidence; security and knowledge owners approve relevant boundaries.
+* Questions: Where does review/correction become difficult today? Is procedural retrieval needed at all? Which approved source is trusted? Is Teams genuinely already part of this work? Can staff discover, invoke, verify and leave the candidate without extra burden? When should they disregard an answer or escalate?
+* Methods: first document a consented current-task walkthrough and baseline on synthetic standardized cases. Then compare current process, static checklist, native Copilot, any approved agent and the candidate where available and authorized; counterbalance equivalent tasks/order. Record unavailable comparator conditions rather than simulating product capability as fact. Include ordinary, ambiguous, unavailable-source, stale-source and out-of-scope cases. Use a mock before any separately approved tenant trial.
+* Measures: relevance to actual work; correct source-backed review decisions against an operations-approved answer key; citation/source verification; complete end-to-end effort including discovery, setup, reading, correction and verification; error and overreliance; recovery/escalation; task accessibility; and discovery/setup task completion. Satisfaction alone cannot establish benefit.
+* Accessibility: research must record staff task access, input preferences, assistive technology and accommodation needs without inventing a cohort. Technical review and implementation checks route to `accessibility`; no conformance assessment is performed here.
 
-Before testing actual product features, the Microsoft 365 administrator must verify licenses, enabled features, tenant policy and support on the exact managed tablet/client. Product documentation does not prove account availability. Privacy/security owners must approve data categories, recipient permissions, processing locations, retention and source-system boundaries. Do not assume existing Microsoft 365 use authorizes lending-data processing or extends protection to custom integrations.
+### Success criteria and acceptance inputs
 
-No Copilot connector, mailbox access, app installation, tenant configuration, external publication or core banking integration has been performed. Neither M1 nor M2 establishes OCR accuracy, document authenticity, lending approval capability, adoption, time savings or financial benefit in this use case.
+All inputs below are **Assumed proposed evaluation criteria**, not observed acceptance or approved requirements. Operations, research and accountable reviewers must approve meaningful thresholds **prospectively**, before trials; no numeric pass thresholds are invented.
 
-## Research to Validate Microsoft 365 Benefits
+| Input | Proposed success evidence | Owner / stop condition |
+|---|---|---|
+| AC1 — Assumed: relevance and differentiation | Staff demonstrate a real procedural need; candidate adds task value beyond current work, checklist and available approved Copilot alternatives | Research/operations; stop agent direction if no incremental value |
+| AC2 — Assumed: decision quality and control | Correct source-backed steps and escalation, with verified sources; record omissions, invented guidance and overreliance | Operations/knowledge owner; unresolved unsafe guidance blocks progression |
+| AC3 — Assumed: total effort and access | End-to-end effort and task access meet prospectively agreed criteria without quality loss; include setup, verification and recovery | Research/accessibility/admin; unusable or unsupported client path blocks progression |
+| AC4 — Assumed: data and governance | Authorized sources/permissions, no lending-data exposure, agreed ownership, support and content freshness | Privacy/security/admin/knowledge owner; absent approval blocks tenant trial |
+| AC5 — Assumed: discovery and release fidelity | Staff can recognize the purpose, complete setup and invoke appropriate starters; reviewers reproduce expected behavior on the exact candidate version | Product/admin/release owner; failed exact-route review blocks distribution |
 
-Evidence type proposed research; date 2026-11-30; status assumed plan. No users have been recruited, no sessions have run and no success results are available. Research lead and operations owner are proposed accountable roles; individual assignments and schedule remain open.
+These are local evaluation hypotheses; M1–M6 inform capability constraints but do not establish end-user acceptance. LC-M business outcomes require separate baseline and attribution work; a small formative study cannot prove ROI or lending-sales impact.
 
-### Users and discovery questions
+## Packaging, Discovery and Reviewability: Conditional Gates
 
-Recruit 4-6 staff who perform U1/J1, spanning task experience and exception handling, as a small formative sample rather than a representative study. Include supervisors or receiving colleagues only where staff confirm a real handoff. Involve the accessibility practitioner and Microsoft 365 administrator for client/access checks, and privacy/security/data owners for approval. They cannot substitute for end-user evidence.
+Planning notes only; no schema, manifest, package, installation, configuration or listing is generated. Marketplace and Agent Store are not interchangeable approvals. Confirm the exact component/package/host and product-specific route first (M1–M5).
 
-Ask staff to demonstrate an ordinary and an exception path on synthetic materials before mentioning Copilot:
+| Gate | Proposed preparation and discovery detail | Outstanding evidence / approval |
+|---|---|---|
+| Identity and positioning | Working name above; describe branch staff, procedural review/correction and human verification. No OCR, authenticity, approval or savings claim. Use role/task-specific metadata and explicitly state exclusions | Product/operations verify actual value and distinction from native Copilot |
+| Starter concepts | “Where is the approved correction procedure?”; “Which review steps need human confirmation?”; “What should I do when guidance is unavailable?” These are proposed concepts, not working starters | Test implemented responses, source references, ambiguity and recovery before listing |
+| Package exactness | Track exact app/agent identity, package version and matching component definitions/assets for the selected supported host. Where applicable, M4 describes an outer Microsoft 365 app package containing manifest.json, referenced icons and supported component definitions; external services are separate | Administrator/release owner verifies current product-specific format and supported route. Cowork-specific examples are not universal declarative-agent templates; no schema versions or asset dimensions assumed |
+| Customer/tenant prerequisites | Document approved corpus provisioning, knowledge permissions, supported tablet/client/Teams conditions, required licenses, administrator consent/setup and remaining customer configuration | All unknown; no broad permissions or presumed tenant availability. Licensing, ownership, buyer and commercial model stay open |
+| Internal audience gate | Distinguish test sharing from organization distribution. Require an approved evaluation scope, owners, synthetic cases and access/privacy checks | Research-only recommendation; no internal release selected. Development installation is not production publication |
+| External audience gate | Only reconsider public Marketplace/Agent Store after demonstrated value, exact knowledge-capability/route eligibility, tested version, verified publisher/authorized seller and applicable Partner Center review | Not ready. Private bank corpus is not public content; listing is not customer admin approval, installation or availability. No certification or acceptance guarantee |
+| Listing and trust | Accurately describe implemented behavior, prerequisites and limitations; use only implemented-version screenshots with synthetic/non-sensitive content. Provide appropriate icons, support contact/process, privacy notice and terms | No implemented version, screenshots or approved legal/support assets supplied. Do not represent an HTML prototype as a Store agent |
+| Reproducible review | Identify exact version/package and approved synthetic knowledge setup; walkthrough: discover → setup → invoke → inspect cited procedure → verify/escalate → return to review. Supply expected source-backed responses and explicit non-answer cases | Reviewer access without private bank credentials/data; test ordinary case, denied access, stale/missing source, ambiguous question and requests outside scope. No fabricated test results |
+| Lifecycle | Assign product/release, operations/knowledge, admin, privacy/security, accessibility and support owners; record approvals, source review dates, regression checks, version/listing alignment, change communication and withdrawal/rollback process | Owners unassigned; content expiry, support response and withdrawal authority require human decisions before release |
 
-* Where, if anywhere, do Teams or Outlook enter the current job? What alternatives are used, and why?
-* When is prior discussion needed, who supplies it, and what makes it hard to find or trust?
-* What triggers a handoff, who owns the next action, and how is completion confirmed today?
-* What is copied or re-entered between tools, if anything? Can the existing workflow avoid that without AI?
-* What information must never enter chat, email, generated drafts or link previews? Refer policy questions to the data owner, not staff inference.
-* On the actual tablet, can staff navigate, verify generated output, recover context and return to review using their preferred input/access methods?
+## Reviewed Results and Readiness
 
-Record observations separately from interview statements and unsupported inferences. If collaboration is absent or trivial, stop the affected concept rather than introduce Teams/email to create a use for Copilot.
+| Review activity | Recorded result as of 2026-11-30 | Limit / disposition |
+|---|---|---|
+| Source alignment desk review | **Completed, AI-assisted — document assessment only.** Current journey limited to LC-P reading/entry; LC-O future intent and LC-G oversight retained | No staff behavior observed; reported claims not promoted to findings |
+| Capability/distribution desk review | **Completed, AI-assisted — document assessment only.** One narrow procedural candidate replaces the generic collaboration list; M1–M6 support conditional capability/route questions | Parent-supplied documentation summaries, not tenant tests, eligibility decisions or Microsoft certification |
+| End-user relevance, comparison and usability validation | **Pending; no results** | No staff recruited, sessions run or baselines measured |
+| Technical feasibility, client/accessibility, security/privacy and knowledge readiness | **Pending / Not ready** | No tenant access, approved corpus or authorized integration evidence supplied |
+| Human design review; public Marketplace/Agent Store certification | **Human review awaiting; public readiness Not ready** | No human sign-off or public submission; only a human can approve |
 
-### Methods and benefit-specific evidence
+Unresolved blockers Q1–Q6 do not prevent this conditional draft; they block validated benefit claims, implementation/release decisions and public readiness. The next explicit action is qualified human review of this draft and prospective evaluation criteria; any later research or tenant activity requires its own authorization. This pass stops after saving and checking this file.
 
-1. Establish a baseline through consented contextual walkthroughs and task timing with synthetic cases. Map actual entry points and handoffs. If workflow frequency is needed, use an approved short diary or sanitized aggregate summary; keep raw research in the approved system. Confirm that each candidate addresses an actual need before prototyping it.
-2. For B1, compare ordinary discussion/manual recap with a Copilot-assisted recap using equivalent synthetic threads and counterbalanced task order. Ask staff to identify the issue, owner, next action and unresolved points, and verify the recap against the thread. Success evidence: correct reconstruction and source checking with lower total catch-up effort, including prompt and correction time. Record omitted or invented actions and over-reliance, not only satisfaction.
-3. For B2, compare standalone app navigation with the proposed Teams entry point using an inert link prototype first. Once separately authorized, verify actual authentication and navigation in an approved test tenant/device. Success evidence: correct destination and return path, fewer wrong turns or repeated steps, no unauthorized access or sensitive preview exposure. This isolates integration value from any AI effect.
-4. For B3, compare an approved reusable email template/manual thread reading with Copilot-assisted summarization/drafting on synthetic internal correspondence. Use an unsent draft or mock composer, not a live recipient. Success evidence: a complete, source-correct request to the intended recipient with less total reading/composition/review effort and no invented commitment, sensitive content or unintended send.
-5. Include keyboard/preferred-input, screen-reader and zoom/reflow tasks on the actual interactive surface when available. Text sketches cannot establish accessible interaction or product compatibility. Record supported conditions and failures rather than assume a named population benefits.
-6. Debrief staff and receiving colleagues about usefulness and disruption; triangulate reported preference against task results. Preserve contradictory evidence. A small formative study informs iteration, not statistical population claims or production ROI.
+## Microsoft Evidence
 
-### Success decision and evidence record
+All six references: official Microsoft documentation, **retrieved by parent 2026-11-30**, supplied as summaries; original paraphrases here. These establish documented capabilities/constraints only, not staff need, tenant entitlement or public eligibility.
 
-Before trials, the research lead and operations/RAI reviewers must agree the baseline, task definitions, meaningful improvement threshold, acceptable error criteria and access/privacy stop rules. Thresholds are not set by this draft because no baseline is available. Measure end-to-end effort, including verification, authentication and context switching; generated output speed alone is not a benefit metric.
-
-For each B1-B3 candidate, retain a sanitized record of role/task, method, client/environment, baseline and assisted results, errors/omissions, verification actions, evidence reference, status and reviewer decision. No personal identifiers, case contents or raw messages go in this repo. Count unauthorized disclosure or unintended consequential action as a stop-and-review event, not a trade-off for speed. An absence of such events in a small study does not establish privacy or security.
-
-Advance only a candidate with observed workflow relevance, agreed task-success evidence, no unresolved blocking safeguard/accessibility findings and human owner acceptance. Otherwise iterate, retain the non-AI alternative or reject it. Do not infer improved applicant outcomes, lending sales or financial return from shorter staff communication tasks.
-
-### Open questions for human review
-
-* M-Q1: Do target staff already use Teams/Outlook for J1, with what frequency and pain? Owner research lead; evidence required before prioritizing B1-B3.
-* M-Q2: Which precise product/client features and licenses are available on the managed tablets? Owner Microsoft 365 administrator; verify in the tenant before feature testing.
-* M-Q3: Which communications/data and link destinations are permitted, and where is the approved evidence system? Owners privacy/security/data custodian; block live data and recipient tests until resolved.
-* M-Q4: Do savings persist after review, corrections and switching, compared with templates or standalone navigation? Owners UX/operations; evaluate paired tasks against agreed thresholds.
-* M-Q5: Who owns an exception and its authoritative status outside chat/email? Owner operations; define before trialling handoffs.
-* M-Q6: Are any automation or integration changes warranted after research? Owner product and qualified reviewers; no implementation or publication approval is implied.
-
-## Cross-Journey Findings
-
-* The reported burden spans document reading and entry; neither is established as the dominant bottleneck.
-* Existing source agreement is shared lineage, not independent triangulation.
-* Proposed OCR comparison and mandatory review must not be projected backward into the current journey.
-
-## Validation Priorities
-
-1. Observe the current job on approved synthetic scenarios and confirm stages with staff (Q1).
-2. Establish separate time, correction and exception measures before setting improvement targets (Q1/Q8).
-3. Establish which information staff trust and how they recover from missing or conflicting values (Q2-Q4).
-4. Compare assisted extraction with a non-AI alternative before selecting a future approach (A2/A4).
-5. Establish whether Teams or Outlook belongs in the current workflow before testing the conditional B1-B3 hypotheses; use the proposed research above, not product capability claims as evidence of need.
+* M1 — [Declarative agents for Microsoft 365 Copilot](https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-declarative-agent): a scoped named conversational experience can combine instructions, curated knowledge and supported actions/hosts. Assess reuse, permissions, target experience and licensing first.
+* M2 — [Choose how to publish and distribute your plugin](https://learn.microsoft.com/microsoft-365/copilot/extensibility/publish): distinguish testing, organization distribution and public Marketplace; verify exact component/host route, standalone-agent guidance and customer setup. Development installation alone is not publication.
+* M3 — [Publish your plugin to Microsoft Marketplace](https://learn.microsoft.com/microsoft-365/copilot/extensibility/publish-plugin-publicly): public submission involves an eligible tested version, publisher/seller authorization, accurate listing and legal/support material, reproducible review setup and Partner Center assessment. Listing does not grant customer installation or admin approval.
+* M4 — [Package your plugin for Microsoft 365 Copilot](https://learn.microsoft.com/microsoft-365/copilot/extensibility/package-plugin): package contents must correspond to the supported component/host route; do not generalize a product-specific example into a universal agent template or hide external-service dependencies.
+* M5 — [Agent Store Validation Guidelines](https://learn.microsoft.com/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/review-copilot-validation-guidelines): evaluate differentiated enterprise value, truthful discovery material, functioning starters/source references/recovery and relevant clients; verify exact action/knowledge restrictions. More permissions are not a remedy for unproven value or eligibility.
+* M6 — [Integrate web apps](https://learn.microsoft.com/microsoftteams/platform/samples/integrate-web-apps-overview): Teams navigation/integration requires authentication, client and entry-point validation. This is not evidence of existing staff Teams use, this app's compatibility or Store-agent status.
 
 ## Human Review
 
-Microsoft 365 workflow opportunities and validation research added 2026-11-30 are pending human review. Documented features are separated from assumed local benefits. Existing current-journey evidence remains reported and partial; no user benefit has been validated by this update.
+Status: **Human review awaiting**. AI-assisted desk review is not user validation, design approval, privacy/security sign-off or certification. Only a human may check the box below.
 
 > [!CAUTION]
 > **Disclaimer:** This agent is an assistive coaching tool only. It does not conduct user research, observe stakeholders, or speak for the people whose problems you are designing for, and it does not replace primary research, direct stakeholder contact, design review, or product and strategy decision authority. Personas, problem statements, journey maps, empathy maps, concept tests, and other Design Thinking artifacts produced with this tool are scaffolding for your own research and synthesis — not substitutes for real stakeholder voice or observed behavior. Validate all AI-generated assumptions, personas, themes, and insights against actual stakeholders before treating any Design Thinking artifact as a basis for product, design, or strategy commitments. Outputs from this tool do not constitute validated research findings or design approval.

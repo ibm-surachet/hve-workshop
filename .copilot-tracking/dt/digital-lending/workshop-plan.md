@@ -4,9 +4,16 @@ title: Digital lending discovery workshop plan
 description: Evidence-first workshop with conditional Microsoft AI Discovery Cards ideation
 date: 2026-11-30
 evidence_type: Proposed facilitation plan
-source: user-research.md S1-S4; Microsoft AI Discovery Cards guide link
+source: .copilot-tracking/research/workshop-input/leancanvas.md; user-requested workshop planning
 status: assumed
+review_status: Awaiting human review
 ---
+
+## Lean Canvas basis
+
+Primary use-case source: [Digital Lending Lean Canvas](../../research/workshop-input/leancanvas.md), reviewed 2026-11-30; human review pending. LC-P/LC-U set the reported problem and intended staff; LC-O/LC-C bound the candidate workflow and channel; LC-V/LC-M identify desired outcomes needing validation; LC-G keeps non-OCR alternatives and oversight questions open. Trace keys are defined in [user-research.md](user-research.md#lean-canvas-basis).
+
+The user requested an AI Discovery Cards workshop; the canvas does not establish that an agent is needed. Agenda duration, participants, method and card activity are proposed facilitation choices, not canvas evidence. Teams/Outlook/Copilot experiences are not workshop solution commitments; return to the canvas needs and validate framing before exploring capabilities.
 
 ## Goal and readiness
 
@@ -30,6 +37,8 @@ Use the [official AI Discovery Cards Workshop Facilitation Guide](https://aka.ms
 
 Facilitator: supply the relevant official card content through an approved channel, or restore access before the card activity (Q10). No card names, text, taxonomy or specific capability claims are invented here. If the guide remains unavailable, defer the card segment; hold evidence synthesis only. The guide is linked, not reproduced, and license terms have not been verified.
 
+Source update dated 2026-11-30, evidence type facilitator-input report, status reported: the user confirmed that card material is not available and asked to keep card selection pending. The workshop remains planned, not conducted; the card segment cannot proceed until the facilitator supplies the official material and the problem-framing gate passes.
+
 ## Proposed 180-minute agenda
 
 1. 0-15 minutes: Confirm privacy, participation and decision boundaries; agree U1/J1 and explain evidence labels. Output: attendance by role and decision ownership, without personal research data.
@@ -46,9 +55,25 @@ Facilitator: supply the relevant official card content through an approved chann
 
 For each participant-authored idea, record its validated need/evidence ID, official card reference (when used), intended user benefit, proposed assistance, human decision points, assumptions and smallest discriminating test. Do not copy restricted card content into the repo.
 
-Original discussion directions, status assumed, source R1-R3: assistance preparing a review checklist, organizing source-linked field proposals, or coordinating staff-requested exception follow-up. These are not named cards or verified product capabilities. Do not assume autonomous agents or multiple agents are necessary. Retain a no-AI option and the ability to defer all options.
+Original discussion directions, status assumed, grounded in LC-P/LC-O/LC-G: assistance preparing a review checklist, organizing source-linked field proposals, or clarifying manual exception handling. These are not named cards, approved features or verified product capabilities. Do not assume autonomous agents or multiple agents are necessary. Retain a no-AI option and the ability to defer all options.
 
 During convergence, prioritize need support, user control, reversibility and a testable learning question. Record concerns affecting rights, privacy, accessibility or lending outcomes and route them to qualified human/RAI review before implementation. Do not dismiss a concern merely because the idea received votes.
+
+## Workshop capture and decision ownership
+
+Evidence type proposed facilitation worksheet; date 2026-11-30; source LC-P/LC-O/LC-G and the user-requested workshop; status assumed. These are original capture fields, not copied card content. For each idea record:
+
+* Validated pain point and its approved observation reference; if none exists, stop at research planning
+* Selected official card reference supplied by the facilitator, without reproducing restricted card content
+* Primary user U1, core job J1, and the proposed before/after action
+* Candidate assistance and which decision always remains with staff
+* Required knowledge/data, permitted actions, confirmation point, stop condition and human escalation owner
+* Non-AI/static-checklist alternative and smallest discriminating research task
+* Assumptions, dissent, assigned human owner, follow-up date and approval still needed
+
+During divergence, collect ideas without feasibility, desirability, viability or RAI scoring. At convergence, compare them against the validated job and screen privacy, accessibility, lending impact and human control. The candidate guidance agent in the UX UI Designer experience draft is one hypothesis, not the workshop's predetermined winner. No agent or multi-agent architecture is selected by combining cards.
+
+Workshop completion means the agreed problem, evidence, candidate alternatives and research actions are recorded with accountable humans. It does not mean user benefit is validated, public distribution is approved or a loan process is safe to automate. Facilitator/research lead owns this record; product/operations owns concept decisions; qualified reviewers own domain approvals. All owners still require assignment.
 
 ## Outputs and follow-up
 

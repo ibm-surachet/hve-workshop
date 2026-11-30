@@ -4,9 +4,16 @@ title: Digital lending accessibility and responsible AI requirements
 description: Proposed concept safeguards and verification gates for staff document review
 date: 2026-11-30
 evidence_type: Proposed requirements and verification plan
-source: user-research.md R1-R3 and Q2-Q8; WCAG 2.2; NIST AI RMF
+source: .copilot-tracking/research/workshop-input/leancanvas.md; WCAG 2.2 and NIST AI RMF as review references only
 status: assumed
+review_status: Awaiting human review
 ---
+
+## Lean Canvas basis
+
+Primary use-case source: [Digital Lending Lean Canvas](../../research/workshop-input/leancanvas.md), reviewed 2026-11-30; human review pending. LC-O grounds the intended intake/extraction/staff-review flow, LC-C raises tablet/accessibility questions, LC-M raises quality measurement gaps and LC-G raises privacy, oversight and exception risks. Trace keys are defined in [user-research.md](user-research.md#lean-canvas-basis).
+
+AX1-AX7 are proposed accessibility responses to LC-C/LC-O, not requirements already specified in the canvas. RA1-RA3 and RA6-RA9 are proposed safeguards for LC-O/LC-G; RA4 responds to the canvas evidence boundary and privacy gaps; RA5 responds to LC-M/LC-G. External standards guide review methods only and cannot establish user needs, available integrations or compliance. Exact gates require human approval. The conditional agent safeguards below support user-requested research, not a canvas-confirmed need for Teams, Outlook or Copilot.
 
 ## Scope and authority
 
@@ -49,6 +56,16 @@ RA requirements: proposed owners are operations/product plus the named specialis
 * Privacy/compliance and lending-domain owners assess applicable law, data handling, any credit-related impact and authority boundaries (Q3/Q7). No regulatory sign-off is implied.
 * Model/RAI and operations owners approve supported conditions, thresholds, evaluation evidence and fallback before a pilot (Q2/Q4/Q8).
 * Product and integration owners define submission authority, duplicate prevention and outcome reconciliation (Q5).
+
+## Conditional agent-experience safeguards
+
+Evidence type proposed evaluation constraints; date 2026-11-30; source LC-O/LC-G gaps and the user's Agent Store discovery request; status assumed. Apply only if the guidance-agent candidate advances beyond need discovery. They do not authorize real-data processing, package creation or publication.
+
+* AG1: Use only approved procedural knowledge that the user is permitted to access. An answer must identify its source and distinguish policy from generated explanation. Unknown, conflicting, outdated or unavailable guidance must result in an explicit limitation and a route to the human owner, not an invented instruction. Validate with synthetic approved-source cases; owner operations/data steward.
+* AG2: Do not request applicant documents, income, account information or case identifiers in the guidance conversation. No mailbox access, posting, core-system write, authenticity judgment or credit decision is part of the candidate. Any future data/action expansion requires a separately reviewed scope and permission design; owner privacy/security/RAI.
+* AG3: Test discovery, sign-in/consent, conversation navigation, source links, unsupported requests, unavailable knowledge and return-to-workbench using the actual host/client and preferred input/access methods. The HTML workbench does not prove Copilot/Teams accessibility or compatibility. Require keyboard/assistive-technology interaction evidence and rendered zoom/reflow checks, not screenshots alone; owner accessibility/UX.
+* AG4: Public names, descriptions, starter concepts, screenshots and privacy/support disclosures must match the implemented version and actual data behavior. Bank-private procedures are not public listing assets. Public eligibility and supported knowledge configuration require route-specific review; never broaden data permissions to make a listing pass; owner publisher/security/legal.
+* AG5: Define ownership, approved-source freshness, user feedback, incident pause, updates, withdrawal and offboarding before pilot. Admin approval, package validation, end-user research and external certification are distinct gates; no one result substitutes for the others. Record actual results in the experience draft with review status; owner product/tenant administrator/publisher.
 
 ## Human Review
 
