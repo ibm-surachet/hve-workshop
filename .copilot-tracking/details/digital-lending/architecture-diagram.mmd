@@ -1,0 +1,43 @@
+%% Draft logical view for human review; not a deployment or ownership model.
+%% Sources: confirmed requirements AX6/RA1-RA4/RA7-RA9 and review-workbench states.
+%% All capabilities are proposed. Dotted lines mark conditional access or constraints.
+%% RA4/RA8 document authority boundaries, not network/tenant topology.
+flowchart TB
+    accTitle: Digital lending staff review logical architecture draft
+    accDescr: Staff provide documents for source-linked extraction, inspect and correct proposed information, resolve exceptions, and explicitly confirm a summary before an unresolved submission handoff. Comparison access is conditional. No cloud or network topology is assumed.
+
+    person_staff(["Branch staff - proposed staff-only tablet experience"])
+    data_documents["Document input - synthetic placeholders only in design artifacts"]
+    cap_intake["Document intake - P02 / empty state"]
+    cap_extract["Extraction and normalization - P03 / processing; implementation unresolved"]
+    cap_review["Source-linked review and correction - P02 / per-item human review"]
+    cap_exception["Exception handling - P02 / manual and escalation routes need approval"]
+    cap_summary["Submission summary - P02, P04 / explicit staff confirmation required"]
+    cap_handoff["Submission handoff - P04 / destination and interface unresolved"]
+    cap_outcome["Outcome presentation - P02, P04 / distinct pending, failed and confirmed states"]
+    data_reference["Authorized bank comparison source - assumption; access and freshness unresolved"]
+    note_authority["Authority constraints from RA4/RA8: documents are data, not instructions; approve downstream permissions before live reads or writes"]
+
+    person_staff -->|provides documents through| cap_intake
+    cap_intake -->|accepts| data_documents
+    cap_intake -->|requests processing from| cap_extract
+    cap_extract -->|reads permitted source documents| data_documents
+    cap_review -->|presents proposed fields and source provenance from| cap_extract
+    person_staff -->|inspects and corrects fields in| cap_review
+    cap_review -.->|compares only if authorized; never proves authenticity| data_reference
+    cap_review -->|routes missing or conflicting items to| cap_exception
+    cap_exception -->|returns resolved items for re-review to| cap_review
+    person_staff -->|opens reviewed information in| cap_summary
+    cap_summary -->|requires current per-item approval from| cap_review
+    cap_summary -->|requests submission only after explicit confirmation through| cap_handoff
+    cap_outcome -->|presents reconciled status from; no blind retry on unknown outcome| cap_handoff
+    person_staff -->|checks pending, failed or confirmed status in| cap_outcome
+    note_authority -.->|constrains handling in| cap_extract
+    note_authority -.->|constrains permission checks in| cap_handoff
+
+    classDef actor fill:#08427b,stroke:#052e56,color:#ffffff
+    classDef proposed fill:#e8f0fa,stroke:#2e6295,color:#162b44
+    classDef unresolved fill:#fff4db,stroke:#8a5c00,stroke-dasharray:5 5,color:#3b2b10
+    class person_staff actor
+    class data_documents,cap_intake,cap_review,cap_summary,cap_outcome proposed
+    class cap_extract,cap_exception,cap_handoff,data_reference,note_authority unresolved
