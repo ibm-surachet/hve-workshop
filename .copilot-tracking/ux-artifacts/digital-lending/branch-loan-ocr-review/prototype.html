@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Personal loan review | Branch staff prototype</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172b4d;
+      background: #f4f7fa;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #172b4d;
+      --muted: #5e6c84;
+      --line: #dfe5ec;
+      --blue: #165d9c;
+      --blue-dark: #104775;
+      --teal: #087e83;
+      --surface: #fff;
+      --soft-blue: #edf5fc;
+      --soft-teal: #e9f6f4;
+      --soft-amber: #fff6df;
+      --shadow: 0 10px 28px rgb(25 49 76 / 7%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+    }
+
+    button,
+    input { font: inherit; }
+
+    button,
+    input[type="file"]::file-selector-button { cursor: pointer; }
+
+    button:focus-visible,
+    input:focus-visible,
+    label:focus-within {
+      outline: 3px solid #f0b429;
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+      padding: 12px clamp(20px, 4vw, 56px);
+      color: #fff;
+      background: #102f4c;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      letter-spacing: .01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 30%);
+      border-radius: 10px;
+      color: #fff;
+      background: rgb(255 255 255 / 10%);
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #d7e4ef;
+      font-size: .88rem;
+    }
+
+    .staff-badge,
+    .draft-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 999px;
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .staff-badge::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8ce0c4;
+      content: "";
+    }
+
+    main {
+      width: min(1280px, calc(100% - 40px));
+      margin: 30px auto 56px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      letter-spacing: -.035em;
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+      letter-spacing: -.01em;
+    }
+
+    h3 {
+      margin-bottom: 4px;
+      font-size: .96rem;
+    }
+
+    .subtitle,
+    .muted { color: var(--muted); }
+
+    .subtitle {
+      margin-bottom: 0;
+      font-size: .98rem;
+    }
+
+    .draft-badge {
+      flex: 0 0 auto;
+      border-color: #e5c76e;
+      color: #624c08;
+      background: var(--soft-amber);
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      border: 1px solid #ead695;
+      border-radius: 12px;
+      color: #57460b;
+      background: var(--soft-amber);
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .notice strong { display: block; margin-bottom: 2px; }
+    .notice p { margin-bottom: 0; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 22px;
+      padding: 16px 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: #758197;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .step:not(:last-child)::after {
+      height: 1px;
+      margin: 0 14px;
+      flex: 1;
+      background: var(--line);
+      content: "";
+    }
+
+    .step-number {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #cbd4df;
+      border-radius: 50%;
+      color: #5e6c84;
+      background: #fff;
+      font-size: .8rem;
+    }
+
+    .step[aria-current="step"] { color: var(--blue-dark); }
+    .step[aria-current="step"] .step-number {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(270px, .8fr);
+      align-items: start;
+      gap: 22px;
+    }
+
+    .main-column,
+    .side-column { display: grid; gap: 20px; }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card-heading p,
+    .field-hint { margin-bottom: 0; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+
+    .count-pill,
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .count-pill { color: #35526d; background: #edf1f5; }
+    .status-pill { color: #075d55; background: var(--soft-teal); }
+
+    .upload-zone {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1.5px dashed #92abc1;
+      border-radius: 12px;
+      background: #f8fbfe;
+      transition: border-color .15s ease, background .15s ease;
+    }
+
+    .upload-zone.is-dragging {
+      border-color: var(--teal);
+      background: var(--soft-teal);
+    }
+
+    .upload-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--blue);
+      background: var(--soft-blue);
+      font-size: 1.2rem;
+    }
+
+    .upload-copy { flex: 1; }
+    .upload-copy strong { display: block; margin-bottom: 3px; font-size: .9rem; }
+    .upload-copy span { color: var(--muted); font-size: .81rem; }
+
+    .file-input {
+      width: min(210px, 100%);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .file-input::file-selector-button {
+      margin-right: 8px;
+      padding: 8px 10px;
+      border: 1px solid #9db4c8;
+      border-radius: 8px;
+      color: var(--blue-dark);
+      background: #fff;
+      font-weight: 700;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .file-name {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      font-size: .85rem;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .file-name span:first-child { color: var(--blue); }
+    .file-meta { color: var(--muted); font-size: .76rem; white-space: nowrap; }
+
+    .demo-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 40px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: .85rem;
+      font-weight: 750;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+
+    .button:hover:not(:disabled) { transform: translateY(-1px); }
+    .button-primary { color: #fff; background: var(--blue); }
+    .button-primary:hover:not(:disabled) { background: var(--blue-dark); }
+    .button-secondary { border-color: #a9bbca; color: var(--blue-dark); background: #fff; }
+    .button-secondary:hover:not(:disabled) { background: #f1f6fa; }
+    .button:disabled { cursor: not-allowed; opacity: .48; }
+
+    .ocr-message {
+      min-height: 1.3em;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .review-topline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .doc-select {
+      min-height: 38px;
+      padding: 8px 11px;
+      border: 1px solid #c9d4df;
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: minmax(190px, .8fr) minmax(0, 1.2fr);
+      gap: 18px;
+    }
+
+    .preview {
+      display: flex;
+      min-height: 290px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px;
+      border: 1px solid #d9e1e9;
+      border-radius: 11px;
+      color: #62738a;
+      background:
+        linear-gradient(135deg, rgb(234 241 247 / 80%) 25%, transparent 25%) -12px 0 / 24px 24px,
+        linear-gradient(225deg, rgb(234 241 247 / 80%) 25%, transparent 25%) -12px 0 / 24px 24px,
+        linear-gradient(315deg, rgb(234 241 247 / 80%) 25%, transparent 25%) 0 0 / 24px 24px,
+        linear-gradient(45deg, rgb(234 241 247 / 80%) 25%, #f8fafc 25%) 0 0 / 24px 24px;
+      text-align: center;
+    }
+
+    .preview-icon { font-size: 1.8rem; }
+    .preview strong { color: #40566d; font-size: .88rem; }
+    .preview span { max-width: 210px; font-size: .78rem; line-height: 1.45; }
+
+    .fields { display: grid; gap: 13px; }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #3f5268;
+      font-size: .81rem;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #c9d4df;
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .field input.edited { border-color: #bd8d16; background: #fffaf0; }
+
+    .compare-box {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border: 1px solid #d9e5ed;
+      border-radius: 10px;
+      background: #f7fafc;
+    }
+
+    .compare-box strong { display: block; margin-bottom: 4px; font-size: .83rem; }
+    .compare-box p { margin-bottom: 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+
+    .side-column { position: sticky; top: 18px; }
+
+    .gate-card { border-top: 4px solid var(--teal); }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 16px 0;
+      color: #34495f;
+      font-size: .86rem;
+      line-height: 1.5;
+    }
+
+    .check-label input {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      margin: 2px 0 0;
+      accent-color: var(--teal);
+    }
+
+    .gate-card .button { width: 100%; }
+    .gate-status { min-height: 1.5em; margin: 10px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+
+    .assumption-card { background: #fbfcfd; }
+    .assumption-card ul { margin: 12px 0 0; padding-left: 18px; color: #52637a; font-size: .82rem; line-height: 1.55; }
+    .assumption-card li + li { margin-top: 7px; }
+
+    .prototype-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+      padding: 12px 2px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .prototype-footer a { color: var(--blue-dark); font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: minmax(0, 1.35fr) minmax(250px, .8fr); }
+      .review-grid { grid-template-columns: 1fr; }
+      .preview { min-height: 190px; }
+    }
+
+    @media (max-width: 680px) {
+      main { width: min(100% - 28px, 560px); margin-top: 22px; }
+      .topbar { padding-inline: 16px; }
+      .topbar-meta > span:first-child { display: none; }
+      .intro { flex-direction: column; gap: 12px; }
+      .workspace { grid-template-columns: 1fr; }
+      .side-column { position: static; }
+      .steps { padding: 13px 12px; }
+      .step { gap: 7px; font-size: .73rem; }
+      .step:not(:last-child)::after { margin-inline: 7px; }
+      .step-number { width: 25px; height: 25px; }
+      .card { padding: 18px; }
+      .upload-zone { align-items: flex-start; flex-wrap: wrap; }
+      .file-input { margin-left: 56px; }
+      .prototype-footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">L</span><span>Branch Lending Desk</span></div>
+    <div class="topbar-meta"><span>Personal loan pilot</span><span class="staff-badge">Staff workspace</span></div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Branch staff · Personal lending</p>
+        <h1 id="page-title">Review loan documents</h1>
+        <p class="subtitle">Add documents, check extracted details, and review them before continuing.</p>
+      </div>
+      <span class="draft-badge">First-draft prototype · sample data</span>
+    </section>
+
+    <aside class="notice" aria-label="Prototype limitations">
+      <span aria-hidden="true">ⓘ</span>
+      <div><strong>Concept only — not connected to bank systems</strong><p>OCR, core banking comparison, file storage, and loan submission are not implemented. Example fields and the review gate are placeholders for staff feedback.</p></div>
+    </aside>
+
+    <nav class="steps" aria-label="Application steps">
+      <div class="step" aria-current="step"><span class="step-number">1</span><span>Add documents</span></div>
+      <div class="step"><span class="step-number">2</span><span>Review details</span></div>
+      <div class="step"><span class="step-number">3</span><span>Continue to submission</span></div>
+    </nav>
+
+    <div class="workspace">
+      <div class="main-column">
+        <section class="card" aria-labelledby="documents-title">
+          <div class="card-heading">
+            <div><h2 id="documents-title">Loan documents</h2><p>Add the documents provided for this personal-loan application.</p></div>
+            <span class="count-pill" id="file-count">0 files</span>
+          </div>
+
+          <div class="upload-zone" id="upload-zone">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <div class="upload-copy"><strong>Choose files or drag them here</strong><span>Document types and file limits are not defined for this draft.</span></div>
+            <input class="file-input" id="file-picker" type="file" multiple aria-label="Choose loan documents">
+          </div>
+          <ul class="file-list" id="file-list" aria-label="Selected file names"></ul>
+
+          <div class="demo-actions">
+            <span class="muted" style="font-size:.8rem">Only file names are shown; nothing is uploaded.</span>
+            <button class="button button-secondary" id="simulate-ocr" type="button">Simulate OCR</button>
+          </div>
+          <p class="ocr-message" id="ocr-message" aria-live="polite">Sample extraction results are shown below.</p>
+        </section>
+
+        <section class="card" aria-labelledby="review-title">
+          <div class="card-heading">
+            <div><h2 id="review-title">Review extracted details</h2><p>Check the source and correct any sample value before continuing.</p></div>
+            <span class="status-pill">Staff review required</span>
+          </div>
+
+          <div class="review-topline">
+            <label for="document-select"><strong style="font-size:.83rem">Document</strong></label>
+            <select class="doc-select" id="document-select">
+              <option>Government ID · sample</option>
+              <option>Payslip · sample</option>
+            </select>
+          </div>
+
+          <div class="review-grid">
+            <div class="preview" role="img" aria-label="Illustrative document preview placeholder; no real customer document is displayed">
+              <span class="preview-icon" aria-hidden="true">▤</span>
+              <strong>Document preview</strong>
+              <span>Placeholder only. No customer document is included in this prototype.</span>
+            </div>
+
+            <div>
+              <div class="fields" aria-label="Illustrative extracted fields">
+                <div class="field"><label for="field-name">Sample field: applicant name</label><input id="field-name" type="text" value="Sample applicant" autocomplete="off"><p class="field-hint">Illustrative value — replace with an approved field and test data.</p></div>
+                <div class="field"><label for="field-reference">Sample field: ID reference</label><input id="field-reference" type="text" value="SAMPLE-0000" autocomplete="off"><p class="field-hint">Not a real identifier.</p></div>
+                <div class="field"><label for="field-income">Sample field: monthly income</label><input id="field-income" type="text" value="Sample amount" autocomplete="off"><p class="field-hint">Illustrative field only; the pilot field set is undecided.</p></div>
+              </div>
+
+              <div class="compare-box">
+                <strong>Core banking comparison</strong>
+                <p>Not connected. No information has been checked against a bank system.</p>
+              </div>
+              <p class="ocr-message" id="correction-message" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column" aria-label="Review and prototype notes">
+        <section class="card gate-card" aria-labelledby="gate-title">
+          <div class="card-heading">
+            <div><h2 id="gate-title">Staff review</h2><p>Human review happens before the submission step.</p></div>
+          </div>
+          <label class="check-label" for="review-confirm">
+            <input id="review-confirm" type="checkbox">
+            <span>I have reviewed the extracted sample details and made any needed corrections.</span>
+          </label>
+          <button class="button button-primary" id="continue-button" type="button" disabled>Continue to submission</button>
+          <p class="gate-status" id="gate-status" aria-live="polite">Review confirmation is required to enable the next step.</p>
+        </section>
+
+        <section class="card assumption-card" aria-labelledby="assumptions-title">
+          <h2 id="assumptions-title">Draft assumptions to validate</h2>
+          <ul>
+            <li>The sequence is intake, extraction, staff review, then submission.</li>
+            <li>Staff can edit extracted values and confirm review before continuing.</li>
+            <li>Comparison results should sit near the related extracted details.</li>
+          </ul>
+          <p class="field-hint" style="margin-top:14px">Document list, exact fields, mismatch handling, tablet layout, and final submission rules still need staff input.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="prototype-footer">
+      <span>Local interaction demo · no data leaves this page</span>
+      <a href="./sketch-structure.md">Open the evidence-labelled structure</a>
+    </footer>
+  </main>
+
+  <script>
+    const filePicker = document.querySelector("#file-picker");
+    const fileList = document.querySelector("#file-list");
+    const fileCount = document.querySelector("#file-count");
+    const uploadZone = document.querySelector("#upload-zone");
+    const ocrMessage = document.querySelector("#ocr-message");
+    const reviewConfirm = document.querySelector("#review-confirm");
+    const continueButton = document.querySelector("#continue-button");
+    const gateStatus = document.querySelector("#gate-status");
+    const correctionMessage = document.querySelector("#correction-message");
+    let selectedFiles = [];
+
+    function renderFiles(files) {
+      selectedFiles = [...selectedFiles, ...Array.from(files)];
+      fileList.replaceChildren();
+
+      selectedFiles.forEach((file) => {
+        const item = document.createElement("li");
+        item.className = "file-item";
+
+        const name = document.createElement("span");
+        name.className = "file-name";
+        name.textContent = `▧ ${file.name}`;
+
+        const meta = document.createElement("span");
+        meta.className = "file-meta";
+        meta.textContent = "Selected · local only";
+
+        item.append(name, meta);
+        fileList.append(item);
+      });
+
+      fileCount.textContent = `${selectedFiles.length} ${selectedFiles.length === 1 ? "file" : "files"}`;
+      if (selectedFiles.length > 0) {
+        ocrMessage.textContent = "File names added to this page only. OCR has not run.";
+      }
+    }
+
+    filePicker.addEventListener("change", (event) => renderFiles(event.target.files));
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        uploadZone.classList.add("is-dragging");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        uploadZone.classList.remove("is-dragging");
+      });
+    });
+
+    uploadZone.addEventListener("drop", (event) => renderFiles(event.dataTransfer.files));
+
+    document.querySelector("#simulate-ocr").addEventListener("click", () => {
+      ocrMessage.textContent = "Simulating extraction… no document is being processed.";
+      window.setTimeout(() => {
+        ocrMessage.textContent = "Sample extraction complete. The fields below are illustrative, not OCR results.";
+      }, 650);
+    });
+
+    document.querySelectorAll(".field input").forEach((input) => {
+      input.addEventListener("input", () => {
+        input.classList.add("edited");
+        correctionMessage.textContent = "Sample correction entered in this page only.";
+      });
+    });
+
+    reviewConfirm.addEventListener("change", () => {
+      continueButton.disabled = !reviewConfirm.checked;
+      gateStatus.textContent = reviewConfirm.checked
+        ? "Review confirmed for this prototype. The submission step is not connected."
+        : "Review confirmation is required to enable the next step.";
+    });
+
+    continueButton.addEventListener("click", () => {
+      gateStatus.textContent = "Prototype only: no application was submitted.";
+    });
+  </script>
+</body>
+</html>

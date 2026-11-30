@@ -8,7 +8,7 @@
 * Subject: Branch personal-loan OCR review wireframe structure
 * Mode: sketch-structure
 * Status: partial
-* Sources: User-provided details in conversation; no workshop evidence or canvas file was read
+* Sources: User-provided details in conversation, including pilot scope and staff discovery answers; no workshop evidence or canvas file was read
 
 ## Observed
 
@@ -16,22 +16,26 @@
 
 ## Reported
 
-* The intended pilot is one main branch, up to 20 staff, during 9 a.m.-6 p.m., for personal loans.
-* Staff currently read paper lending documents and key information into a system.
-* The proposed staff-only tablet flow accepts documents, extracts fields, may compare them with core banking information, and presents results for staff review and correction before submission.
+* The pilot is for personal loans at one main branch, for up to 20 staff, during 9 a.m.-6 p.m. Staff use tablets for other products, but OCR document scanning and automation are new to them.
+* The current lending process uses paper documents and is reported as 100% human intervention. Staff read documents and enter information into the lending system.
+* The proposed staff-only tablet workflow accepts documents such as payslips and ID cards, extracts fields, may compare them with core banking information, and presents results for staff review and correction before submission. Customers do not use this app directly.
+* No staff interviews, observation, or usability studies have been conducted, according to the user.
 
 ## Assumed
 
-* The first low-fidelity concept can be represented as a staff tablet workbench with a document intake area and a review area. This is a sketching aid, not a confirmed screen design; validate it with branch staff.
+* A staged structure of document intake, extraction progress, staff review/correction, and submission handoff is a useful concept because it follows the reported workflow. Validate the sequence and terminology with branch staff before treating it as a design decision.
+* A processing status and an explicit reviewed state may help staff adapt to OCR-assisted work. These are proposed concepts, not confirmed requirements; validate them with staff.
+* Accessibility needs are unknown, not absent. Review the concept with staff and assess accessibility separately before implementation.
 
 ## Unresolved
 
-* Which documents and fields are in the first pilot, and how are they ordered or grouped?
-* Which core banking fields are available for comparison, and how should a mismatch, missing value, or unreadable field be represented?
-* What feedback, correction, retry, and exception states should staff see?
-* What conditions allow staff to proceed to submission, and what does the tablet do after submission?
-* What authentication, privacy, retention, and shared-device requirements constrain the screen content?
-* Which tablet size, orientation, and any existing design system should the prototype use?
+* Which documents and fields are in the pilot, and how should staff organize them?
+* What tablet size and orientation are used, and does the bank have an existing design system?
+* Which core banking fields are available for comparison? How should mismatches, missing values, and unreadable results be shown?
+* What OCR progress, confidence, retry, correction, and exception behaviors are needed?
+* What review conditions must be met before submission, and what does the tablet show after handoff?
+* What authentication, privacy, retention, shared-device, and accessibility requirements constrain the screen?
+* What guidance or training will help staff adapt to OCR and automation?
 
 ## Surface Scope
 
@@ -41,32 +45,43 @@
 
 ## Surface Composition
 
+Order describes the reading and interaction sequence, not pixel placement. The physical layout, exact labels, and controls remain undecided.
+
 | Surface | Region | Order | Content purpose | Control or content element | Visible label or affordance | Applies in state | Basis and source |
-|---|---|---|---|---|---|---|
-| Staff workbench | Main | 1 | Add loan documents for processing | Document intake | Not specified | Intake | Reported: user describes staff dropping documents into the tablet app |
-| Staff workbench | Main | 2 | Show extracted document information | Extracted fields | Not specified | Review | Reported: user requests fields extracted from payslips, ID cards, and other documents; pilot document set is unresolved |
-| Staff workbench | Main | 3 | Show comparison results when available | Core banking comparison | Not specified | Review | Reported: user says comparison with core banking information may be needed |
-| Staff workbench | Main | 4 | Let staff review and correct information before submission | Review and correction | Not specified | Review | Reported: user explicitly requires human review and correction before submission |
+|---|---|---:|---|---|---|---|---|
+| Staff workbench | Main | 1 | Provide a place to add documents for the personal-loan workflow | Document intake area | Exact control and label unresolved | Intake | Reported: user says staff add or drop loan documents in the tablet app |
+| Staff workbench | Main | 2 | Make OCR activity and outcome understandable | Processing and completion feedback | Proposed status; wording unresolved | Processing | Assumed: a visible status may help staff adapt to OCR; validate with staff |
+| Staff workbench | Main | 3 | Present extracted information for staff verification | Extracted fields, grouped by source document | Exact grouping and field list unresolved | Review and correction | Reported: user wants fields extracted from payslips, ID cards, and other documents; pilot document set is unresolved |
+| Staff workbench | Main | 4 | Show comparison results where a core banking comparison is available | Comparison result associated with relevant extracted information | Exact presentation unresolved | Review and correction | Reported: user says comparison with core banking information may be needed |
+| Staff workbench | Main | 5 | Let staff review and correct information before submission | Review and correction interaction | Exact controls and reviewed indicator unresolved | Review and correction | Reported: user requires human review and correction before submission; a separate reviewed indicator is only a proposal |
+| Staff workbench | Main | 6 | Hand reviewed information to the existing submission process | Continue-to-submission action | Exact label, validation, and destination unresolved | Post-review handoff | Reported: staff review/correction happens before the submission process |
 
 ## Interaction States
 
 | Surface | State | Entry condition | Available controls | Information conveyed | Exit condition | Basis and source |
 |---|---|---|---|---|---|---|
-| Staff workbench | Intake | Staff begins document handling | Document intake; exact controls unresolved | Documents are being provided for extraction | Documents are available for processing; detailed condition unresolved | Reported: user describes staff dropping documents into the app |
-| Staff workbench | Review | Extracted fields and any comparison results are presented | Review and correction; exact controls unresolved | Extracted information and comparison results, if available | Staff has reviewed/corrected information and is ready to proceed; precise gate unresolved | Reported: user requires review and correction before submission |
+| Staff workbench | Intake | Staff begins document handling | Document intake; exact control unresolved | Documents are being provided for extraction | Documents are available for processing; exact condition unresolved | Reported: user describes staff adding documents to the app |
+| Staff workbench | Processing | Documents have been provided for extraction | Status and recovery controls are unresolved | OCR is processing or has completed; exact progress detail unresolved | Results are ready for staff review; error and retry conditions unresolved | Assumed: a distinct processing state may help staff adapt to OCR; validate with staff |
+| Staff workbench | Review and correction | Extracted fields and any available comparison results are presented | Review and correction; exact controls unresolved | Extracted information and comparison results, when available | Staff has reviewed and corrected information before submission; precise gate unresolved | Reported: user requires staff review and correction before submission |
+| Staff workbench | Post-review handoff | Staff has completed the required review | Continue-to-submission action; exact control unresolved | Information is ready to continue into submission | Destination and system response unresolved | Reported: user says human review precedes submission |
 
 ## State Transitions
 
 | Surface | From state | User action or event | To state | Surface change or feedback | Unresolved behavior | Basis and source |
 |---|---|---|---|---|---|---|
-| Staff workbench | Intake | Staff provides documents | Review | Present extracted fields and comparison results when available | Processing progress, failure, partial results, and retry behavior are undecided | Reported: user describes document intake followed by extracted results and comparison |
-| Staff workbench | Review | Staff reviews or corrects extracted information | Ready to submit | Corrected/reviewed information proceeds toward the submission process | Validation rules, confirmation, and final submission screen are undecided | Reported: user requires staff review/correction before starting submission; the ready state is an assumed modeling step |
+| Staff workbench | Intake | Staff provides documents | Processing | Begin OCR and show processing feedback | Exact supported file types, progress, partial results, and failure recovery are undecided | Reported: user describes document intake followed by extraction; visible processing feedback is assumed |
+| Staff workbench | Processing | Extraction results become available | Review and correction | Present extracted fields and comparison results when available | Missing, unreadable, or mismatched information behavior is undecided | Reported: user wants extracted fields and possible comparison results presented for review |
+| Staff workbench | Review and correction | Staff reviews or corrects information | Post-review handoff | Make the reviewed information available to continue toward submission | Required review checks, validation, confirmation, and final submission screen are undecided | Reported: user requires human review/correction before submission; the handoff state is a structural proposal |
 
 ## Existing Design Intent References
 
 | Surface | Existing record or intent identifier | Relationship to this structure |
 |---|---|---|
 | Staff workbench | None supplied | No existing design-intent record was provided |
+
+## Visual Prototype Projection
+
+A local interactive visual draft is available in [prototype.html](./prototype.html). It is a non-authoritative projection for discussion; this structure remains the evidence-labelled source of truth. The prototype uses sample placeholders and does not implement OCR, core-system comparison, document storage, or submission.
 
 ## Human Review
 
