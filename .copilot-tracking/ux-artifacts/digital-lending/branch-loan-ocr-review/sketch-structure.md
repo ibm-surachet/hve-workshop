@@ -96,7 +96,15 @@ Order describes the reading and interaction sequence, not pixel placement. The p
 
 A local interactive visual draft is available in [prototype.html](./prototype.html). It is a non-authoritative projection for discussion; this structure remains the evidence-labelled source of truth. The prototype uses sample placeholders and does not implement OCR, core-system comparison, document storage, or submission.
 
-A separate canvas-grounded exploration is available in [prototype-ux.html](./prototype-ux.html), with per-field review and recovery hypotheses from the [lo-fi sketch](../../../dt/digital-lending/wireframes/review-workbench.md). Both prototypes are downstream projections; the Lean Canvas governs scope and claims. Exact sample fields, gates and controls remain assumptions pending human review.
+The Figma projection below includes per-field review and recovery hypotheses from the [lo-fi sketch](../../../dt/digital-lending/wireframes/review-workbench.md). All visual projections remain downstream of the Lean Canvas, which governs scope and claims. Exact sample fields, gates and controls remain assumptions pending human review.
+
+## Figma projection
+
+Evidence type editable lo-fi wireframes and flow; date 2026-11-30; source Lean Canvas and the written UX/RAI/accessibility drafts; status assumed, awaiting human review. The user's current request explicitly authorized creation in the existing Hypervelocity Design file.
+
+The new [Digital lending wireframes and flow page](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6320) contains eight editable screens, a current/intended user-flow diagram with recovery returns, and open-decision annotations. The [wireframe record](../../../dt/digital-lending/wireframes/review-workbench.md#figma-wireframes-and-user-flow) lists every frame, source, local preview and verification limit.
+
+This is a visual storyboard, not implemented processing or a clickable prototype. Optional procedural guidance is explicitly separated as an unvalidated research candidate rather than a canvas-established channel or user need. No finding is closed and no conformance or approval is claimed by producing these designs.
 
 ## Human Review
 

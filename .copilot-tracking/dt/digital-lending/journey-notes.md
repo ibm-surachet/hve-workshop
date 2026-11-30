@@ -68,6 +68,7 @@ All entries dated 2026-11-30. Human adoption remains pending.
 * D4: Keep core-system comparison optional pending authorization, never imply authenticity. Basis S2 gaps/Q3; status open question.
 * D5: Use local lo-fi sketches and synthetic placeholders only. Basis Lean Canvas evidence boundary and LC-G; status assumed design choice. No new Figma publication or external upload is authorized by this artifact request.
 * D6: Keep generic Microsoft 365 collaboration ideas outside the active journey because they have no Lean Canvas need/channel evidence. Evaluate only the user-requested conditional guidance-agent candidate as research. No observed benefit, tenant availability or public eligibility is implied.
+* D7: The user's later request explicitly authorized a Figma projection. The [wireframe and flow record](wireframes/review-workbench.md#figma-wireframes-and-user-flow) links the eight editable screens, recovery branches and design-verification evidence. This supersedes D5's earlier no-publication boundary only for the requested synthetic design projection; it does not authorize real customer data, new external integrations or implementation.
 
 ## Validation and release boundary
 

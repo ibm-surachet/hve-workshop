@@ -76,6 +76,33 @@ Evidence type annotation for research; date 2026-11-30; source LC-O/LC-G and the
 
 The [UX UI Designer experience draft](../../../ux-artifacts/digital-lending/branch-loan-ocr-review/map-journey.md) records the candidate benefit, host/channel assumptions and validation questions. Test a static checklist and existing approved tools as alternatives. A new screenshot or visual mockup is not evidence of public readiness or validated user benefit.
 
+## Figma wireframes and user flow
+
+Evidence type editable lo-fi design projection; date 2026-11-30; primary source Digital Lending Lean Canvas LC-P/LC-U/LC-O/LC-C/LC-G and the cited UX/review drafts; status assumed. Human review is awaiting. The user explicitly authorized this Figma projection; no customer or regulated data was uploaded.
+
+Destination: [Digital lending - Wireframes and flow](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6320), a new page in the existing Hypervelocity Design file. The page uses editable text, native shapes and subscribed Carbon library instances, not flattened UI screenshots. It is a visual storyboard and flow diagram, not a functional or click-through application.
+
+* [Current and intended user flow](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6320): reported paper-reading/entry sequence, proposed preparation/review/handoff flow, manual recovery, optional guidance and unknown-outcome reconciliation with return arrows
+* [WF01 Add documents](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6379): staff-only synthetic intake; format/field rules unresolved
+* [WF02 Extraction](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6433): illustrative processing and cancellation, not measured performance
+* [WF03 Field review](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6481): source context, a deliberate synthetic transcription error, per-field review and unavailable comparison
+* [WF04 Exceptions](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6580): missing value, disagreement, correction/manual route and a blocked continue action
+* [WF05 Summary](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6652): inspectable sample summary, unchecked explicit confirmation and disabled handoff
+* [WF06 Unknown outcome](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6694): authorized status reconciliation before any retry; no duplicate submission
+* [WF07 Manual route](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6739): pause, return to draft, unresolved ownership and applicant recourse
+* [WF08 Guidance candidate](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6784): separately labelled research hypothesis, no approved corpus or case-processing capability
+* [Open review decisions](https://www.figma.com/design/bovjY6xDx5X9ayiPNAoXzo/Hypervelocity?node-id=17-6830): evidence limits, accessibility proposals and RAI decisions still needing humans
+
+Design verification on 2026-11-30 confirmed eight 960 by 820 frames, 168 editable text nodes, component instances, no detected text outside the screen-frame bounds, disabled unchecked confirmation and 44-pixel-high checkbox instance targets. Flow and representative review/summary renders were visually inspected. These checks do not establish interaction, screen-reader, responsive-layout or WCAG conformance, and do not close any RAI/accessibility finding.
+
+Local render previews are derived evidence, not the source of truth:
+
+* [User-flow preview](figma-flow-preview.png), evidence type rendered projection, date 2026-11-30, source the Figma flow above, status assumed design
+* [Field-review preview](figma-review-preview.png), evidence type rendered projection, date 2026-11-30, source WF03, status assumed design
+* [Summary preview](figma-summary-preview.png), evidence type rendered projection, date 2026-11-30, source WF05, status assumed design
+
+The Lean Canvas and written UX evidence govern scope; the projection does not validate its hypotheses. The user directed that the earlier Page 1 be left as it is when its circle was not returned during verification; no restoration was performed.
+
 ## Human Review
 
 See the full caution in [user-research.md](../user-research.md#human-review). The authoritative current surface structure remains [sketch-structure.md](../../../ux-artifacts/digital-lending/branch-loan-ocr-review/sketch-structure.md); this separate lo-fi concept is unvalidated and does not amend that artifact.

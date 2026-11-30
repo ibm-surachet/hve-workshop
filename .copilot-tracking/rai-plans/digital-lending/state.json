@@ -1,0 +1,136 @@
+{
+  "projectSlug": "digital-lending",
+  "raiPlanFile": ".copilot-tracking/rai-plans/digital-lending/rai-plan.md",
+  "currentPhase": 1,
+  "entryMode": "capture",
+  "preflight": {
+    "templates": [],
+    "assessmentContentFile": null
+  },
+  "disclaimerShownAt": null,
+  "noticeLog": [],
+  "securityPlanRef": null,
+  "assessmentDepth": "standard",
+  "standardsMapped": false,
+  "securityModelAnalysisStarted": false,
+  "raiThreatCount": 0,
+  "impactAssessmentGenerated": false,
+  "evidenceRegisterComplete": false,
+  "handoffGenerated": { "ado": false, "github": false },
+  "phaseGates": {
+    "phase1": { "gate": "summary-and-advance" },
+    "phase2": { "gate": "hard", "confirmedAt": null },
+    "phase3": { "gate": "hard", "confirmedAt": null },
+    "phase4": { "gate": "summary-and-advance" },
+    "phase5": { "gate": "summary-and-advance" },
+    "phase6": { "gate": "hard", "confirmedAt": null }
+  },
+  "gateResults": {
+    "prohibitedUsesGate": {
+      "status": "pending",
+      "sourceFrameworks": [],
+      "notes": "Not screened. Applicable jurisdiction, legal use and prohibited-use policy require qualified confirmation before indicator assessment. Document scope excludes autonomous credit decisions; this is not a legal gate pass."
+    }
+  },
+  "riskClassification": {
+    "framework": {
+      "id": "nist-ai-rmf",
+      "name": "NIST AI Risk Management Framework",
+      "version": "1.0",
+      "source": ".github/skills/rai/rai-standards/SKILL.md",
+      "replaceDefaultIndicators": false,
+      "replaceDefaultFramework": false
+    },
+    "indicators": {
+      "safety_reliability": {
+        "method": "binary",
+        "nistSource": ["MS-2.5", "MS-2.6"],
+        "activated": false,
+        "observation": "Unassessed initialization value, not an inactive finding. Potential field errors and reliance concerns captured provisionally; prohibited-use gate pending.",
+        "result": null
+      },
+      "rights_fairness_privacy": {
+        "method": "categorical",
+        "nistSource": ["MS-2.8", "MS-2.10", "MS-2.11"],
+        "activated": false,
+        "observation": "Unassessed initialization value, not an inactive finding. Sensitive documents and uneven document/language/quality performance need approved evidence; no disparity measured.",
+        "result": null
+      },
+      "security_explainability": {
+        "method": "continuous",
+        "nistSource": ["MS-2.7", "MS-2.9"],
+        "activated": false,
+        "observation": "Unassessed initialization value, not an inactive finding. Access, provenance, comparison authority and guidance boundaries remain unknown or proposed.",
+        "result": null
+      }
+    },
+    "activatedCount": 0,
+    "riskScore": null,
+    "suggestedDepthTier": "basic"
+  },
+  "runningObservations": [
+    {
+      "phase": 1,
+      "observation": "Bounded document-only capture. Governing Canvas records branch-staff personal-loan tablet intent, one branch, up to 20 staff, 09:00-18:00 and staff review/correction before submission; not observed practice or deployment.",
+      "flagLevel": "noted"
+    },
+    {
+      "phase": 1,
+      "observation": "Valid and Reliable; Accountable and Transparent: invented or missing OCR values, stale review and uncertain submission are prospective concerns. RAI-DL-001 through RAI-DL-015 are proposed, unverified safeguards, not observed protections.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 1,
+      "observation": "Privacy-Enhanced; Secure and Resilient; Fair with Harmful Bias Managed: approved processing/access, model/vendor/deployment, supported documents/languages/quality and representative evaluation are unknown. No measured incidents or disparities.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 1,
+      "observation": "Conditional procedural guidance candidate is not an approved need, corpus, Copilot/Teams channel or deployment. No case-data ingestion, core lookup, mailbox access, application action or autonomous financial decisions are authorized.",
+      "flagLevel": "noted"
+    },
+    {
+      "phase": 1,
+      "observation": "Ordered preflight recorded in rai-plan.md: no templates; no assessment-content required; six permitted safe sources read; no WorkIQ or external research; no supplied custom standards/provider policies; shared reference directory absent. Scope summary remains ready for parent presentation, not asserted confirmed.",
+      "flagLevel": "noted"
+    }
+  ],
+  "principleTracker": {
+    "validReliable": { "suggestedStatus": "not-yet-covered", "mappedInPhase3": false, "threatsIdentified": 0, "controlsEvaluated": 0, "nistSubcat": "MS-2.5", "openObservations": [] },
+    "safe": { "suggestedStatus": "not-yet-covered", "mappedInPhase3": false, "threatsIdentified": 0, "controlsEvaluated": 0, "nistSubcat": "MS-2.6", "openObservations": [] },
+    "secureResilient": { "suggestedStatus": "not-yet-covered", "mappedInPhase3": false, "threatsIdentified": 0, "controlsEvaluated": 0, "nistSubcat": "MS-2.7", "openObservations": [] },
+    "accountableTransparent": { "suggestedStatus": "not-yet-covered", "mappedInPhase3": false, "threatsIdentified": 0, "controlsEvaluated": 0, "nistSubcat": "MS-2.8", "openObservations": [] },
+    "explainableInterpretable": { "suggestedStatus": "not-yet-covered", "mappedInPhase3": false, "threatsIdentified": 0, "controlsEvaluated": 0, "nistSubcat": "MS-2.9", "openObservations": [] },
+    "privacyEnhanced": { "suggestedStatus": "not-yet-covered", "mappedInPhase3": false, "threatsIdentified": 0, "controlsEvaluated": 0, "nistSubcat": "MS-2.10", "openObservations": [] },
+    "fairBiasManaged": { "suggestedStatus": "not-yet-covered", "mappedInPhase3": false, "threatsIdentified": 0, "controlsEvaluated": 0, "nistSubcat": "MS-2.11", "openObservations": [] }
+  },
+  "referencesProcessed": [],
+  "nextActions": [
+    "Assessment status: provisional document capture; review_status awaiting-human-review. Independent RAI review has not occurred; retain unchecked human review checkbox. No subagents authorized.",
+    "Q-DL-006 notice uncertainty: parent reports canonical full RAI disclaimer and NIST attribution displayed at 2026-11-30T07:18:23Z or later, exact timestamp unavailable. Attribute prior display to parent only. Local tool-context UTC 2026-11-30T07:21:45Z is not a display timestamp. Resolve provenance or redisplay notices on resume; disclaimerShownAt stays null and noticeLog empty rather than fabricate a display.",
+    "Q-DL-001: return bounded Phase 1 scope summary to parent and resolve scope questions before advancing; capture does not require unavailable behavioral observations. Requirements remain proposed-unverified.",
+    "Q-DL-002: obtain applicable jurisdiction/intended legal use and prohibited-use policy with qualified screening and acknowledgment before Phase 2 indicator assessment. No statutory classification or high-risk legal verdict determined.",
+    "Q-DL-003: assess indicators only after prohibited-use gate. basic suggestedDepthTier, standard assessmentDepth, false activation flags and zero count are untouched defaults, not assessed/confirmed values. User must confirm suggested depth tier before Phase 3; preserve all hard gates.",
+    "Q-DL-004: obtain supported fields/documents/languages/quality, model/vendor/deployment/version, approved ground truth/comparison/corpus, privacy/access rules and prospective thresholds. All results unmeasured.",
+    "Q-DL-005: assign operations, integration, knowledge, incident/feedback, fallback and accountable residual-risk owners; obtain qualified human review. No pilot/release/backlog authorization inferred.",
+    "Pending paired plan canonical crosslink: .copilot-tracking/accessibility/digital-lending/state.json. Not read or verified; defer accessibility evaluation to paired plan.",
+    "Production telemetry design deferred; no telemetry names, raw-PII logs, model-output measurements, rates or fairness telemetry produced.",
+    "Q-DL-007 validation blocker: scripts/linting/schemas/rai-state.schema.json unavailable because scripts directory absent; scoped .github search found no alternative. State follows rai-identity initial-value contract, but formal schema validation is not passed. A further UTC/prerequisite probe was denied; do not retry or bypass permission. No installs or external schema retrieval.",
+    "Write boundary: only .copilot-tracking/rai-plans/digital-lending/. No DT/UX/prototype/configuration/shared-reference edits; no raw workshop evidence, other-agent file reads, external writes, accounts, signing or backlog. targetSystem both is an unused schema default, not a requested tracker.",
+    "Read-back completed for rai-plan.md and state.json. Manual initial-contract key/gate/default consistency, stable requirement/gap/question/source references, unchecked human review and permitted-source paths checked; no parser or JSON Schema validator executed. Canonical schema validation remains blocked, not passed.",
+    "Bounded pass stops after rai-plan.md and state.json read-back. Preserve RAI-DL-001..015, GAP-DL-001..008, Q-DL-001..007 and SRC-01..07 identifiers on resume. Phase 3-6 work and optional board activity not entered."
+  ],
+  "signingRequested": false,
+  "signingManifestPath": null,
+  "userPreferences": {
+    "autonomyTier": "partial",
+    "outputDetailLevel": "standard",
+    "targetSystem": "both",
+    "audienceProfile": "mixed",
+    "includeOptionalArtifacts": {
+      "transparencyNote": false,
+      "monitoringSummary": false,
+      "artifactSigning": false
+    }
+  }
+}

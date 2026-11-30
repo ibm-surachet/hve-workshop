@@ -67,6 +67,21 @@ Evidence type proposed evaluation constraints; date 2026-11-30; source LC-O/LC-G
 * AG4: Public names, descriptions, starter concepts, screenshots and privacy/support disclosures must match the implemented version and actual data behavior. Bank-private procedures are not public listing assets. Public eligibility and supported knowledge configuration require route-specific review; never broaden data permissions to make a listing pass; owner publisher/security/legal.
 * AG5: Define ownership, approved-source freshness, user feedback, incident pause, updates, withdrawal and offboarding before pilot. Admin approval, package validation, end-user research and external certification are distinct gates; no one result substitutes for the others. Record actual results in the experience draft with review status; owner product/tenant administrator/publisher.
 
+## Domain planning and independent review records
+
+Evidence type AI-assisted document planning and review; date 2026-11-30; source the records below and their cited Lean Canvas/UX inputs; status reported for completed artifact authoring, not implemented controls or human approval.
+
+* [RAI planning draft](../../rai-plans/digital-lending/rai-plan.md): RAI Planner recorded 15 proposed guardrails and eight planning gap candidates. The record is provisional capture; risk tier, statutory classification and hard gates are not confirmed.
+* [Independent RAI review](../../rai-reviews/digital-lending/rai-review.md): the user-approved skill-backed RAI Reviewer equivalent recorded nine open findings against the experience draft and proposed requirements, independently of the planner output. Priorities include approved evaluation criteria, recourse/accountable decisions, exception/submission rules and data/knowledge-source approval.
+* [Accessibility planning draft](../../accessibility/digital-lending/accessibility-plan.md): the user-approved skill-backed Accessibility Planner equivalent recorded 14 provisional requirements with surface/state traceability and deciding methods. Discovery gates remain unconfirmed.
+* [Independent accessibility review](../../accessibility/digital-lending/accessibility-review.md): the user-approved skill-backed Accessibility Reviewer equivalent recorded nine open findings against the experience draft and proposed requirements, independently of the planner output. Priorities include source/focus return, exception announcements, authentication/timeouts, fallback, financial confirmation and actual-host agent acceptance.
+
+All reviews are document-only. They did not inspect or test prototype behavior, measure contrast/reflow, run assistive technology, validate a model, establish observed user benefits or confer compliance. Described controls are proposed requirements, not verified protections. Findings remain open; adding these links does not resolve them.
+
+Planner recovery limitation: the authoritative state schemas were unavailable to the planning agents. RAI state was persisted with manual contract checks but schema validity is unverified; Accessibility Planner did not fabricate a state file. Neither planning pass is a completed six-phase assessment. Restore or identify the authoritative schemas and obtain the outstanding scope/framework/tier decisions before continuing a formal planner workflow. This limitation does not invalidate the existence of the provisional Markdown requirements or independent review records.
+
+Next action: product/operations and qualified RAI/accessibility reviewers must triage findings, assign accountable owners and agree evidence/acceptance criteria. Runtime or live prototype testing requires a separate explicit scope; none was authorized or performed in this pass.
+
 ## Human Review
 
 The full Design Thinking caution is in [user-research.md](user-research.md#human-review). These are AI-assisted proposals and require independent accessibility, RAI, privacy and domain review; they do not constitute conformance certification or legal, regulatory or launch approval.

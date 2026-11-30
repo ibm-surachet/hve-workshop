@@ -130,6 +130,10 @@ Every entry: evidence type research gap or design hypothesis; date 2026-11-30; g
 * [Workshop plan](workshop-plan.md)
 * [Accessibility and responsible AI requirements](requirements.md)
 * [UX UI Designer experience draft and Agent Store assessment](../../ux-artifacts/digital-lending/branch-loan-ocr-review/map-journey.md)
+* [RAI requirements and guardrails draft](../../rai-plans/digital-lending/rai-plan.md)
+* [Independent RAI review findings](../../rai-reviews/digital-lending/rai-review.md)
+* [Accessibility requirements draft](../../accessibility/digital-lending/accessibility-plan.md)
+* [Independent accessibility gap review](../../accessibility/digital-lending/accessibility-review.md)
 
 ## Delivery coverage and review state
 

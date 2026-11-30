@@ -192,6 +192,19 @@ All six references: official Microsoft documentation, **retrieved by parent 2026
 * M5 — [Agent Store Validation Guidelines](https://learn.microsoft.com/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/review-copilot-validation-guidelines): evaluate differentiated enterprise value, truthful discovery material, functioning starters/source references/recovery and relevant clients; verify exact action/knowledge restrictions. More permissions are not a remedy for unproven value or eligibility.
 * M6 — [Integrate web apps](https://learn.microsoft.com/microsoftteams/platform/samples/integrate-web-apps-overview): Teams navigation/integration requires authentication, client and entry-point validation. This is not evidence of existing staff Teams use, this app's compatibility or Store-agent status.
 
+## Responsible AI and Accessibility Review Records
+
+Evidence type AI-assisted draft planning and independent document review; date 2026-11-30; source linked records and their cited Lean Canvas/experience inputs; status reported for document work only. The exact named RAI Planner was used; unavailable accessibility-planning/reviewer and RAI-reviewer roles used the skill-backed equivalents approved by the user.
+
+* [RAI planning draft](../../../rai-plans/digital-lending/rai-plan.md): 15 proposed guardrails and eight planning gap candidates; provisional capture, with hard approvals pending.
+* [Independent RAI findings](../../../rai-reviews/digital-lending/rai-review.md): nine open document-review findings, including evaluation thresholds, recourse/accountability, exception/submission rules and data/knowledge-source approvals.
+* [Accessibility planning draft](../../../accessibility/digital-lending/accessibility-plan.md): 14 provisional requirements, source/surface/state traceability, deciding verification methods and unresolved decisions.
+* [Independent accessibility findings](../../../accessibility/digital-lending/accessibility-review.md): nine open document-review findings, including source inspection/focus return, error/status announcements, authentication/timeouts, fallback, financial confirmation and target-host acceptance.
+
+The independent reviewers assessed this experience and the proposed DT requirements, not the concurrently authored planner outputs. No prototype source/runtime, keyboard interaction, screen reader, rendered contrast/reflow or model-evaluation checks were performed. These records are not certification, statutory classification, validated benefits or qualified human sign-off. All findings remain open until evidence and accountable human review resolve them.
+
+The full six-phase planner workflows remain incomplete: hard gates are unconfirmed and authoritative state-schema availability blocked recovery validation. RAI state exists but is schema-unverified; accessibility state was not fabricated. Use the Markdown records as provisional drafts, not approved stateful assessments. See the [requirements review summary](../../../dt/digital-lending/requirements.md#domain-planning-and-independent-review-records) for next actions and limitations.
+
 ## Human Review
 
 Status: **Human review awaiting**. AI-assisted desk review is not user validation, design approval, privacy/security sign-off or certification. Only a human may check the box below.
